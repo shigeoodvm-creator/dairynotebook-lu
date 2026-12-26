@@ -627,88 +627,7 @@ tbody td{padding:10px 13px;vertical-align:middle;color:var(--text-2)}
 /* ─────────────────────────────────────────
    レポートスタイル（乳検レポートと同仕様）
 ───────────────────────────────────────── */
-.rpt-wrap{max-width:780px;margin:0 auto;font-family:inherit;color:#1e293b}
-.rpt-header{border-bottom:2.5px solid #1e3a8a;padding-bottom:10px;margin-bottom:28px}
-.rpt-title{font-size:16px;font-weight:800;color:#1e3a8a;letter-spacing:.2px}
-.rpt-subtitle{font-size:12px;color:#64748b;margin-top:5px}
-.rpt-trend-box{border:1px solid #dbeafe;background:#f8fbff;border-radius:10px;padding:10px 12px;margin-bottom:14px}
-.rpt-trend-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-.rpt-trend-title{font-size:12px;font-weight:800;color:#1e3a8a}
-.rpt-trend-period{font-size:11px;color:#64748b}
-.rpt-trend-status{display:flex;align-items:center;gap:8px}
-.rpt-trend-badge{display:inline-flex;align-items:center;justify-content:center;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:.2px;border:1.5px solid}
-.rpt-trend-badge.good{color:#047857;background:#ecfdf5;border-color:#6ee7b7}
-.rpt-trend-badge.flat{color:#475569;background:#f1f5f9;border-color:#cbd5e1}
-.rpt-trend-badge.bad{color:#b91c1c;background:#fef2f2;border-color:#fca5a5}
-.rpt-trend-badge-note{font-size:10px;color:#64748b;font-weight:700}
-.rpt-trend-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.rpt-trend-item{background:#fff;border:1px solid #dbeafe;border-radius:8px;padding:8px 10px}
-.rpt-trend-item-lbl{font-size:10px;color:#64748b;font-weight:700}
-.rpt-trend-item-val{font-size:16px;font-weight:900;color:#1e293b;line-height:1.2;margin-top:2px}
-.rpt-trend-item-diff{font-size:11px;font-weight:700;margin-top:3px}
-.rpt-diff-up{color:#dc2626}
-.rpt-diff-down{color:#059669}
-.rpt-diff-flat{color:#64748b}
-.rpt-trend-dist{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
-.rpt-trend-dist-item{font-size:11px;color:#334155;background:#fff;border:1px solid #e2e8f0;border-radius:6px;padding:5px 7px}
-.rpt-trend-none{font-size:12px;color:#64748b;background:#fff;border:1px dashed #cbd5e1;border-radius:8px;padding:10px 12px}
-.rpt-next-visit{
-  margin-top:10px;
-  display:flex;
-  align-items:baseline;
-  gap:10px;
-  padding:9px 12px;
-  border:2px solid #f59e0b;
-  border-radius:8px;
-  background:#fffbeb;
-}
-.rpt-next-visit-label{font-size:12px;font-weight:800;color:#92400e;letter-spacing:.2px}
-.rpt-next-visit-date{font-size:20px;font-weight:900;color:#b45309;line-height:1}
-.rpt-next-visit-note{font-size:11px;color:#92400e;font-weight:700}
-.rpt-next-visit.missing{
-  border-color:#ef4444;
-  background:#fef2f2;
-}
-.rpt-next-visit.missing .rpt-next-visit-label,
-.rpt-next-visit.missing .rpt-next-visit-date,
-.rpt-next-visit.missing .rpt-next-visit-note{color:#b91c1c}
-.rpt-section{margin-bottom:20px}
-.rpt-section-hd{display:flex;align-items:center;gap:10px;border-bottom:1.5px solid #e2e8f0;padding-bottom:8px;margin-bottom:20px}
-.rpt-badge{width:26px;height:26px;border-radius:50%;background:#1e3a8a;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1}
-.rpt-section-title{font-size:14px;font-weight:700;color:#1e3a8a}
-.rpt-kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
-.rpt-kpi{border:1px solid #e2e8f0;border-radius:8px;padding:12px 14px}
-.rpt-kpi-lbl{font-size:11px;color:#94a3b8;margin-bottom:8px;font-weight:500}
-.rpt-kpi-val{font-size:24px;font-weight:800;line-height:1;color:#1e293b}
-.rpt-kpi-unit{font-size:12px;font-weight:600;margin-left:2px}
-.rpt-kpi-sub{font-size:11px;color:#94a3b8;margin-top:5px}
-.rpt-dist-title{font-size:13px;font-weight:700;color:#1e293b;margin-bottom:10px}
-.rpt-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:5px;font-size:12px}
-.rpt-bar-lbl{width:100px;color:#64748b;text-align:right;flex-shrink:0;font-size:11px}
-.rpt-bar-wrap{flex:1;background:#f1f5f9;border-radius:4px;height:22px;overflow:hidden}
-.rpt-bar-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding:0 8px;color:#fff;font-size:11px;font-weight:700;transition:width .3s;min-width:0}
-.rpt-bar-pct{width:34px;color:#64748b;flex-shrink:0;text-align:right;font-size:11px}
-.rpt-tbl{width:100%;border-collapse:collapse;font-size:11px}
-.rpt-tbl th{font-size:9px;color:#94a3b8;font-weight:600;padding:4px 8px;border-bottom:1.5px solid #e2e8f0;text-align:left;white-space:nowrap}
-.rpt-tbl td{padding:7px 8px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
-.rpt-tbl tbody tr:last-child td{border-bottom:none}
-.rpt-row-caution{background:linear-gradient(90deg,#fff1f2 0%,#fffbfb 28px,transparent 120px)}
-.rpt-row-caution td:first-child{box-shadow:inset 4px 0 0 #dc2626}
-.rpt-caution-icon{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-right:4px;border-radius:50%;background:#dc2626;color:#fff;font-size:11px;font-weight:900;line-height:1;flex-shrink:0;vertical-align:middle}
-.rpt-id{font-weight:700;color:#1e293b;display:flex;align-items:center;flex-wrap:wrap;gap:2px}
-.rpt-score-cell{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.rpt-score-trend{font-size:10px;font-weight:800;white-space:nowrap;line-height:1.2}
-.rpt-score-trend-good{color:#047857}
-.rpt-score-trend-bad{color:#b91c1c}
-.rpt-score-trend-flat{color:#64748b}
-.rpt-score-trend-na{color:#94a3b8;font-weight:700}
-.rpt-prev-n{font-size:9px;font-weight:600;color:#94a3b8;margin-left:2px;letter-spacing:0;vertical-align:baseline}
-.rpt-table-note{font-size:10px;color:#64748b;margin:0 0 8px;padding:6px 8px;background:#f8fafc;border-radius:6px;border:1px solid #e2e8f0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.rpt-table-note .rpt-caution-icon{margin-right:0}
-.rpt-score-badge{display:inline-block;padding:2px 10px;border-radius:4px;font-size:11px;font-weight:700;white-space:nowrap}
-.rpt-no-data{padding:16px 0;color:#94a3b8;font-style:italic;font-size:13px}
-.rpt-footer{border-top:1px solid #e2e8f0;padding-top:10px;margin-top:24px;font-size:10px;color:#94a3b8;display:flex;justify-content:space-between}
-.rpt-comment-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:10px 14px;margin-bottom:20px;font-size:12px;line-height:1.7;color:#1e293b;white-space:pre-wrap}
+.rpt-wrap{margin:0 auto}
 /* ── コメントモード（MTと同仕様） ── */
 .btn-comment-mode.active{background:#fff0f0;color:#cc0000;border-color:#cc0000;font-weight:600}
 .comment-zone{margin:.1rem 0;min-height:0}
@@ -770,23 +689,7 @@ tbody td{padding:10px 13px;vertical-align:middle;color:var(--text-2)}
   .vacc-sheet{break-before:page;page-break-before:always}
   .note-tbl tbody tr{break-inside:avoid;page-break-inside:avoid}
   .card,.callout{box-shadow:none!important}
-  .rpt-kpi{border:1px solid #e2e8f0!important}
-  /* 画面表示に近い配列を印刷でも維持（レスポンシブ1列化を無効化） */
-  .rpt-trend-grid{grid-template-columns:repeat(3,1fr)!important}
-  .rpt-trend-dist{grid-template-columns:repeat(3,1fr)!important}
-  .rpt-kpi-grid{grid-template-columns:repeat(4,1fr)!important}
-  .rpt-bar-fill,.rpt-score-badge,.rpt-badge,.score-badge,.rpt-caution-icon,.rpt-row-caution,.breed-chip{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .rpt-kpi-val,.rpt-id{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .rpt-next-visit{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  /* セクション全体の分割禁止は大きな空白を生みやすいため解除 */
-  .rpt-section{page-break-inside:auto;break-inside:auto}
-  /* ②要治療・③全個体の前で強制改ページ */
-  #rpt-zone-treated{page-break-before:always;break-before:page}
-  #rpt-zone-all{page-break-before:always;break-before:page}
-  /* 各行がページをまたがないよう */
-  .rpt-tbl tbody tr{page-break-inside:avoid;break-inside:avoid}
-  .rpt-header{page-break-after:avoid;break-after:avoid}
-  .rpt-kpi-grid{page-break-inside:avoid;break-inside:avoid}
+  .score-badge,.breed-chip{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   @page{size:A4 landscape;margin:7mm}
 }
 
@@ -798,7 +701,6 @@ tbody td{padding:10px 13px;vertical-align:middle;color:var(--text-2)}
   .chart-row{grid-template-columns:1fr}
   .form-row{grid-template-columns:1fr}
   .form-row-3{grid-template-columns:1fr 1fr}
-  .rpt-trend-grid,.rpt-trend-dist{grid-template-columns:1fr}
   .pamphlet-points,.pamphlet-scores{grid-template-columns:1fr}
   .sg-lobe-grid{grid-template-columns:repeat(4,1fr)}
 }
@@ -1121,6 +1023,79 @@ tbody td{padding:10px 13px;vertical-align:middle;color:var(--text-2)}
 .howto-link{color:var(--ht-blue);font-weight:700;cursor:pointer;text-decoration:underline}
 @media (max-width:640px){.howto-sec{padding:16px 14px}.howto-hero{padding:18px 16px}.howto-table th{width:auto;white-space:normal}}
 @media print{.howto-hero{background:#fff;color:var(--ht-navy);border:2px solid var(--ht-navy)}.howto-hero h2{color:var(--ht-navy)}.howto-toc{display:none}.howto-sec{break-inside:avoid;page-break-inside:avoid}.howto-faq details{break-inside:avoid}}
+.phone-only{display:none!important}
+/* ─────────────────────────────────────────
+   検診レポート（色・文字・余白は Cow Composer の report_theme と同じ値）
+───────────────────────────────────────── */
+.rp-doc{max-width:860px;background:#fff;padding:24px 32px;box-shadow:0 1px 6px rgba(0,0,0,.13);font-family:"Noto Sans JP","Yu Gothic UI","Meiryo UI","Meiryo",sans-serif;font-size:13px;line-height:1.45;color:#14212c;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rp-doc *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rp-doc .report-section{margin-bottom:22px}
+.rp-doc svg{display:block;width:100%;height:auto;font-family:inherit}
+.rp-head{display:flex;align-items:center;gap:14px;padding-bottom:7px;margin-bottom:17px;position:relative;border-bottom:4px solid #01213a}
+.rp-head::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;background:#d4a94c}
+.rp-head h1{flex:1;margin:0;font-size:25px;font-weight:900;color:#01213a}
+.rp-head .who{text-align:right;color:#666c74}.rp-head .who b{display:block;font-size:20px;color:#01213a}
+.rp-head img{height:40px;width:auto}
+.rp-doc .section-title{font-size:15.5px;font-weight:700;line-height:1.35;margin:0 0 9px;padding-left:8px;border-left:5px solid #01213a}
+.rp-sub{font-size:14px;font-weight:700;margin:14px 0 4px}
+.rp-note{font-size:11.5px;color:#666c74;margin:5px 0}.rp-empty{color:#666c74;padding:18px 0;text-align:center}
+.rp-two{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}.rp-top{grid-template-columns:1.45fr 1fr;align-items:center}
+.rp-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.rp-kpi{background:#f5f7f9;border-radius:6px;border-top:4px solid #a9afb7;padding:5px 11px 6px;line-height:1.3}
+.rp-kpi small{display:block;font-size:12.5px;font-weight:700;white-space:nowrap;letter-spacing:-.02em}.rp-kpi b{font-size:34px;font-weight:800;line-height:1.15}
+.rp-kpi b i{font-style:normal;font-size:15px;margin-left:2px}.rp-kpi span{display:block;font-size:11px;color:#666c74}
+.rp-kpi.ok{border-color:#01213a;background:#edf1f5}.rp-kpi.ok b{color:#01213a}
+.rp-kpi.ng{border-color:#b40d18;background:#fbeaeb}.rp-kpi.ng b,.rp-kpi.ng span{color:#b40d18}
+.rp-goal{background:#fdf5e2;border-radius:6px;padding:10px 8px;text-align:center}.rp-goal .don{width:112px;margin:0 auto}
+.rp-goal .big{font-size:28px;font-weight:800;line-height:1.25;color:#01213a}
+table.rp-grid{border-collapse:collapse;width:100%;font-size:12.5px}
+.rp-grid th{background:#01213a!important;color:#fff;font-weight:700;padding:3px 6px;text-align:right;cursor:default;white-space:nowrap}
+.rp-grid td{border-bottom:1px solid #e1e4e8;padding:3px 6px;text-align:right;color:#14212c}
+.rp-grid .l{text-align:left}.rp-grid .c{text-align:center}.rp-grid tr{break-inside:avoid;border:0}
+.rp-grid .cat td{text-align:left;font-weight:700;font-size:13.5px;background:#f0f1f3;border:0;break-after:avoid}
+.rp-grid .cat i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;background:#8a9098}
+.rp-grid .c-sev td{background:#fbeaeb}.rp-grid .c-sev i{background:#b40d18}.rp-grid .c-trt td{background:#fdf1d8}.rp-grid .c-trt i{background:#e3a526}
+.rp-grid .c-obs td{background:#e3e9ef}.rp-grid .c-obs i{background:#1d5a96}
+.score-none{display:inline-block;font-size:11px;font-weight:600;color:#475569;background:#f1f5f9;border:1px dashed #94a3b8;border-radius:6px;padding:2px 6px;white-space:nowrap}
+@media print{.rp-doc .rp-note{margin-top:3px;margin-bottom:0}.rp-trend svg{max-height:40mm}}
+.rp-tag{color:#666c74;font-size:11px;margin-left:7px;font-variant-numeric:tabular-nums}.rp-up{color:#b40d18!important;font-weight:700}
+.rp-trend{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.rp-card{background:#f5f7f9;border-radius:6px;padding:7px 9px 4px;break-inside:avoid}
+.rp-card h3{margin:0;font-size:14.5px;border-left:5px solid #01213a;padding-left:7px}
+.rp-opts{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end}.rp-opts label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600}
+.rp-opts .form-input{font-size:14px;height:40px;padding:0 12px;width:auto;min-width:150px}.rp-acts{display:flex;gap:8px;margin-left:auto}.rp-acts button{height:40px}
+.rp-scroll{overflow-x:auto}
+.sc-help{margin-top:14px}.sc-help summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--blue);padding:12px 0}
+@media print{.rp-doc .rp-list td{padding:1.4px 6px}.rp-doc .rp-list .cat td{font-size:12.5px}.rp-doc{max-width:none;padding:0;box-shadow:none;font-size:12px}.rp-doc .report-section{margin-bottom:14px;break-inside:avoid}.rp-doc .rp-long{break-inside:auto!important}.rp-doc #rpt-zone-all{break-before:page}.rp-doc .section-title{break-after:avoid}.rp-scroll{overflow:visible}#rpt-zone-all thead{display:table-header-group}}
+@media screen and (max-width:600px){
+  .rp-doc{padding:16px 12px}.rp-head{flex-wrap:wrap}.rp-head h1{font-size:20px;flex:1 1 60%}.rp-head .who{order:3;flex:1 1 100%;text-align:left}.rp-head .who b{display:inline;font-size:16px;margin-right:8px}
+  .rp-kpis{grid-template-columns:1fr 1fr}.rp-kpi small{white-space:normal}.rp-two,.rp-trend{grid-template-columns:1fr}.rp-goal .don{width:140px}
+  .rp-opts label{flex:1 1 100%}.rp-opts .form-input{height:48px;font-size:16px;width:100%}.rp-acts{margin:0;width:100%}.rp-acts button{flex:1;height:48px}
+  .rp-list th,.rp-list td{white-space:nowrap}.rp-list tr:not(.cat) td:first-child,.rp-list th:first-child{position:sticky;left:0;z-index:1}.rp-list tr:not(.cat) td:first-child{background:#fff}.rp-tag{display:block;margin:0}
+  /* 上のバー：農場・データ・スキャンを必ず出す */
+  #topbar{padding:0 8px;gap:4px}.tb-brand{margin-right:4px}.tb-brand-title{display:none}.tb-brand img{height:36px!important;width:auto}
+  #sn-toggle{width:44px;height:48px;padding:0;margin:0}#farm-btn{margin:0;flex:0 1 auto;min-width:0;max-width:130px;height:44px}
+  .tb-actions .btn-outline{display:flex!important;height:44px;padding:0 10px}.tb-actions .btn-primary{height:44px;padding:0 12px;white-space:nowrap}
+  #file-bar{position:fixed;top:64px;left:0;right:0;max-width:none;margin:0;border-radius:0;border-width:0 0 1px;padding:4px 14px;height:28px;align-items:center;z-index:199}
+  .file-bar-primary{-webkit-line-clamp:1}#main{padding-top:28px}.filter-bar.fb-sticky{top:92px;padding:8px 12px}
+  .filter-bar .form-input,.filter-bar .form-select{height:44px;font-size:16px}
+  /* 個体・履歴：1頭を1枚の札にする */
+  .tbl-cards{display:block;min-width:0!important}.tbl-cards thead{display:none}.tbl-cards tbody{display:block}
+  .tbl-cards tbody tr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:12px;position:relative}
+  .tbl-cards tbody td{padding:0;display:block;position:static!important;box-shadow:none!important;background:none!important}
+  .tbl-cards tbody td[data-l]::before{content:attr(data-l) " ";color:#666c74;font-size:12px}
+  .tbl-cards tbody td.tc-hide,.tbl-cards .tc-hide{display:none!important}
+  .tbl-cards tbody td[data-l] .lung-mini{display:inline-flex;vertical-align:middle}
+  .tbl-cards tbody td:last-child .btn-danger{flex:0 0 72px;margin-left:8px!important}
+  .sc-save{position:sticky;bottom:0;z-index:30;background:#fff;border-top:1px solid #e1e4e8;margin:0 -14px!important;padding:8px 14px;box-shadow:0 -2px 8px rgba(0,0,0,.08)}.sc-save button{height:48px}.sc-save .btn-primary{flex:1}
+  .lung-btn{min-height:56px}
+  .tbl-cards tbody td:last-child{flex:1 1 100%;display:flex;gap:8px;margin-top:8px;overflow-x:auto}
+  .tbl-cards tbody td:last-child button{height:44px;flex:1 0 auto;margin:0!important;font-size:13px!important}
+  .tbl-cards .tag-cell{flex:1 1 60%;order:-2}.tbl-cards td.tc-score{order:-1;margin-left:auto}
+  .tbl-cards .tag-exp{font-size:20px}
+  .tbl-cards .breed-chip{line-height:1.6;overflow:visible}
+  .phone-only{display:block!important}
+  .hm-controls,.hm-screen-top,.hm-screen-top>div{flex-wrap:wrap!important}
+}
 </style>
 </head>
 <body>
@@ -1332,6 +1307,9 @@ const getFirstTreatScan = (fid, animalId) => {
 };
 
 /** 肺エコー実スキャン（退出・在舎のみ・群入退は除外） */
+// スコアのある検診記録か（所見が未入力の牛は obScore が null。頭数や有病率の集計に入れない）
+const isScored = (s) => !!s && !s.vacated && !s.presentOnly && s.obScore != null;
+const scoreBadge = (sc, style='') => sc==null ? '<span class="score-none">未入力</span>' : `<span class="score-badge ${scClass(sc)}"${style?` style="${style}"`:''}>${h(sc)}</span>`;
 const isRealScan = (s) => !!s && !!s.scanDate && !s.vacated && !s.presentOnly && !s.penVacated && !s.penEntered;
 
 /** 個体の実スキャン件数。onOrBeforeDate でその日以前に限定。excludeId は編集時の自身除外 */
@@ -1833,23 +1811,24 @@ const DrugFreq={
 
 // ─── Analysis ─────────────────────────────────────
 const Calc = {
-  prev(scans){const t=scans.length,p=scans.filter(s=>s.obScore>=2).length;return{t,p,r:t?+(p/t*100).toFixed(1):0}},
+  prev(scans){scans=scans.filter(isScored);const t=scans.length,p=scans.filter(s=>s.obScore>=2).length;return{t,p,r:t?+(p/t*100).toFixed(1):0}},
   byDate(fid, scans=null){
     const src=Array.isArray(scans)?scans:DB.getScans(fid);
-    const map={};src.filter(s=>!s.vacated&&!s.presentOnly).forEach(s=>{if(!map[s.scanDate])map[s.scanDate]={d:s.scanDate,t:0,p:0};map[s.scanDate].t++;if(s.obScore>=2)map[s.scanDate].p++;});
+    const map={};src.filter(s=>isScored(s)).forEach(s=>{if(!map[s.scanDate])map[s.scanDate]={d:s.scanDate,t:0,p:0};map[s.scanDate].t++;if(s.obScore>=2)map[s.scanDate].p++;});
     return Object.values(map).sort((a,b)=>a.d.localeCompare(b.d)).map(x=>({...x,r:+(x.p/x.t*100).toFixed(1)}));
   },
-  dist(fid, scans=null){const src=Array.isArray(scans)?scans:DB.getScans(fid);const d=[0,0,0,0,0,0];src.filter(s=>!s.vacated&&!s.presentOnly).forEach(s=>{if(s.obScore>=0&&s.obScore<=5)d[s.obScore]++;});return d;},
-  treatRate(fid, scans=null){const src=Array.isArray(scans)?scans:DB.getScans(fid);const sc=src.filter(s=>!s.vacated&&!s.presentOnly);const t=sc.filter(s=>s.treated).length;return{t,tot:sc.length,r:sc.length?+(t/sc.length*100).toFixed(1):0}},
+  dist(fid, scans=null){const src=Array.isArray(scans)?scans:DB.getScans(fid);const d=[0,0,0,0,0,0];src.filter(s=>isScored(s)).forEach(s=>{if(s.obScore>=0&&s.obScore<=5)d[s.obScore]++;});return d;},
+  treatRate(fid, scans=null){const src=Array.isArray(scans)?scans:DB.getScans(fid);const sc=src.filter(s=>isScored(s));const t=sc.filter(s=>s.treated).length;return{t,tot:sc.length,r:sc.length?+(t/sc.length*100).toFixed(1):0}},
   bm(fid, scans=null){
     const farm=DB.getFarm(fid);const tgt=BM[farm?.protocol||'B'];
-    const bd=this.byDate(fid,scans);const cur=bd.length?bd[bd.length-1].r:null;
-    return{cur,tgt,status:cur===null?'none':cur<=tgt?'ok':cur<=tgt*1.5?'warn':'alert'};
+    const bd=this.byDate(fid,scans);const last=bd.length?bd[bd.length-1]:null;const cur=last?last.r:null;
+    // 1頭だけの検診日は、割合が0%か100%にしかならないので、目標と比べた判定をしない
+    return{cur,tgt,n:last?last.t:0,pos:last?last.p:0,status:cur===null?'none':last.t===1?'single':cur<=tgt?'ok':cur<=tgt*1.5?'warn':'alert'};
   },
   trend(fid, scans=null){
     const src=Array.isArray(scans)?scans:DB.getScans(fid);
     const map={};
-    src.filter(s=>!s.vacated&&!s.presentOnly).forEach(s=>{
+    src.filter(s=>isScored(s)).forEach(s=>{
       if(!map[s.scanDate])map[s.scanDate]={d:s.scanDate,t:0,p:0,sv:0,sum:0};
       map[s.scanDate].t++;
       map[s.scanDate].sum+=(Number(s.obScore)||0);
@@ -1866,7 +1845,7 @@ const Calc = {
   ageBins(fid,step=7, scans=null){
     const src=Array.isArray(scans)?scans:DB.getScans(fid);
     const map={};
-    src.filter(s=>!s.vacated&&!s.presentOnly&&Number.isFinite(Number(s.ageAtScan))).forEach(s=>{
+    src.filter(s=>isScored(s)&&Number.isFinite(Number(s.ageAtScan))).forEach(s=>{
       const age=Math.max(0,Number(s.ageAtScan));
       const st=Math.floor(age/step)*step;
       const key=String(st);
@@ -1887,7 +1866,7 @@ const Calc = {
   byMonth(fid, scans=null){
     const src=Array.isArray(scans)?scans:DB.getScans(fid);
     const map={};
-    src.filter(s=>!s.vacated&&!s.presentOnly&&s.scanDate).forEach(s=>{
+    src.filter(s=>isScored(s)&&s.scanDate).forEach(s=>{
       const m=Number((s.scanDate||'').slice(5,7));
       if(!Number.isFinite(m)||m<1||m>12)return;
       if(!map[m])map[m]={m,t:0,p:0,sv:0,sum:0};
@@ -1933,7 +1912,7 @@ const Calc = {
       });
     }
     const map={};
-    src.filter(s=>!s.vacated&&!s.presentOnly).forEach(s=>{
+    src.filter(s=>isScored(s)).forEach(s=>{
       let key='free',label='未設定';
       if(s.hutchId&&hm[s.hutchId]){
         const hutch=hm[s.hutchId];
@@ -1978,7 +1957,7 @@ const Calc = {
   },
   weatherImpact(fid, scans=null){
     const src=Array.isArray(scans)?scans:DB.getScans(fid);
-    const sc=src.filter(s=>!s.vacated&&!s.presentOnly&&s.scanDate);
+    const sc=src.filter(s=>isScored(s)&&s.scanDate);
     const wr=this.weather(fid);
     if(!sc.length||!wr.length)return {bins:[],count:0};
     const map={};
@@ -2005,7 +1984,7 @@ const Calc = {
   },
   scanScoreBars(fid, scans=null){
     const src=Array.isArray(scans)?scans:DB.getScans(fid);
-    const sc=src.filter(s=>!s.vacated&&!s.presentOnly&&s.scanDate&&s.obScore!=null);
+    const sc=src.filter(s=>isScored(s)&&s.scanDate);
     const map=new Map();
     sc.forEach(s=>{
       if(!map.has(s.scanDate))map.set(s.scanDate,[0,0,0,0,0,0]);
@@ -2015,8 +1994,8 @@ const Calc = {
     return [...map.entries()].sort((a,b)=>String(a[0]).localeCompare(String(b[0]))).map(([date,counts])=>({date,counts}));
   },
   worsenRate(fid, scans=null){
-    const allSrc=DB.getScans(fid).filter(s=>!s.vacated&&!s.presentOnly&&s.scanDate&&s.obScore!=null);
-    const sc=Array.isArray(scans)?scans.filter(s=>!s.vacated&&!s.presentOnly&&s.scanDate&&s.obScore!=null):allSrc;
+    const allSrc=DB.getScans(fid).filter(s=>isScored(s)&&s.scanDate);
+    const sc=Array.isArray(scans)?scans.filter(s=>isScored(s)&&s.scanDate):allSrc;
     const byAnimal=new Map();
     allSrc.forEach(s=>{
       if(!byAnimal.has(s.animalId))byAnimal.set(s.animalId,[]);
@@ -2266,7 +2245,11 @@ const setView=html=>{
 // ─── Scan State ───────────────────────────────────
 let SS={right:{rf_a:'',rf_p:'',r_m:'',r_c:''},left:{lf_a:'',lf_p:'',l_c:''},score:0,editId:null,exp4:'',treatType:'',firstDiagDate:'',drugItems:[]};
 const resetSS=()=>{SS={right:{rf_a:'',rf_p:'',r_m:'',r_c:''},left:{lf_a:'',lf_p:'',l_c:''},score:0,editId:null,exp4:'',treatType:'',firstDiagDate:'',drugItems:[]};};
-const loadSS=s=>{SS.right={rf_a:'',rf_p:'',r_m:'',r_c:'',...(s.right||{})};SS.left={lf_a:'',lf_p:'',l_c:'',...(s.left||{})};SS.score=s.obScore||0;SS.editId=s.id;SS.treatType=s.treatType||(s.treated?'new':'');SS.firstDiagDate=s.firstDiagDate||'';SS.drugItems=Array.isArray(s.drugItems)?s.drugItems.map(x=>({...x})):[];};
+const loadSS=s=>{SS.right={rf_a:'',rf_p:'',r_m:'',r_c:'',...(s.right||{})};SS.left={lf_a:'',lf_p:'',l_c:'',...(s.left||{})};SS.score=[1,2,3,4,5].includes(Number(s.obScore))?Number(s.obScore):0;SS.keepZero=!!s.id&&s.obScore===0;SS.editId=s.id;SS.treatType=s.treatType||(s.treated?'new':'');SS.firstDiagDate=s.firstDiagDate||'';SS.drugItems=Array.isArray(s.drugItems)?s.drugItems.map(x=>({...x})):[];};
+
+// 肺葉がすべて空でスコアも0なら「未入力」。前からスコア0で保存されている記録は、所見に触らない限り0のまま
+const ssBlank=()=>!SS.keepZero&&!SS.score&&[...Object.values(SS.right),...Object.values(SS.left)].every(v=>!v);
+const ssScoreText=()=>ssBlank()?'未入力：このまま保存すると、頭数や有病率に入りません。すべて正常なら「すべて正常に設定」を押してください':`スコア ${SS.score}：${SLBL[SS.score]}　／　対応：${SACT[SS.score]}`;
 
 // ─── Mini lung grid (read-only) ───────────────────
 const miniLung=sides=>{
@@ -2326,10 +2309,10 @@ const renderDashboard=()=>{
       <div class="kpi-val">${tr.r}<span class="kpi-unit">%</span></div>
       <div class="kpi-note">${tr.t} / ${tr.tot} 件</div>
     </div>
-    <div class="kpi-card ${bm.status==='ok'?'teal':bm.status==='warn'?'amber':'red'}">
+    <div class="kpi-card ${{ok:'teal',warn:'amber',alert:'red'}[bm.status]||'blue'}">
       <div class="kpi-label">ベンチマーク目標</div>
       <div class="kpi-val">${bm.tgt}<span class="kpi-unit">%</span></div>
-      <div class="kpi-note">${bm.cur!==null?`最新 ${bm.cur}%`:'データなし'}</div>
+      <div class="kpi-note">${bm.cur!==null?`最新 ${bm.cur}%（${bm.pos}/${bm.n}頭）`:'データなし'}</div>
     </div>
   </div>
 
@@ -2344,9 +2327,9 @@ const renderDashboard=()=>{
     </div>
   </div>
 
-  ${bm.status!=='none'?`<div class="callout ${bm.status==='ok'?'cl-teal':bm.status==='warn'?'cl-amber':'cl-red'}" style="margin-bottom:16px">
-    <div class="callout-i">${bm.status==='ok'?'✅':bm.status==='warn'?'⚠️':'🚨'}</div>
-    <div><strong>${bm.status==='ok'?'ベンチマーク達成中':bm.status==='warn'?'要注意：目標に近づいています':'緊急：ベンチマーク超過'}</strong>　最新有病率 <strong>${bm.cur}%</strong>　目標 ${bm.tgt}%以下</div>
+  ${bm.status!=='none'?`<div class="callout ${{ok:'cl-teal',warn:'cl-amber',alert:'cl-red'}[bm.status]||'cl-blue'}" style="margin-bottom:16px">
+    <div class="callout-i">${{ok:'✅',warn:'⚠️',alert:'🚨'}[bm.status]||'ℹ️'}</div>
+    <div><strong>${{ok:'ベンチマーク達成中',warn:'要注意：目標に近づいています',alert:'緊急：ベンチマーク超過'}[bm.status]||'直近の検診は1頭だけのため、目標との比較はしていません'}</strong>　最新有病率 <strong>${bm.cur}%</strong>（${bm.pos}/${bm.n}頭）　目標 ${bm.tgt}%以下</div>
   </div>`:''}
 
   <div class="card">
@@ -2363,7 +2346,7 @@ const renderDashboard=()=>{
       <td><span class="tbl-link" onclick="App.openAnimalModal('${h(s.animalId)}')">${h(s.tagId)}</span>${breedChip(breedOfAnimal(animals,s),{compact:true})}</td>
       <td>${s.ageAtScan!=null?s.ageAtScan+'日':'－'}</td>
       <td>${miniLung(s.right)}</td><td>${miniLung(s.left)}</td>
-      <td><span class="score-badge ${scClass(s.obScore)}">${s.obScore}</span></td>
+      <td>${scoreBadge(s.obScore)}</td>
       <td>${treatBadge(s)}</td>
     </tr>`).join('')}</tbody></table></div>`}
   </div>`);
@@ -2502,6 +2485,16 @@ const renderNewScan=(editScan=null)=>{
       </div>
     </div>
     <div class="card-body">
+      <div class="lung-block">
+        <div class="lung-block-title"><span class="lung-tag right">右肺 Right</span></div>
+        <div class="lung-grid r4">${RPOS.map(p=>`<div class="lung-cell"><div class="lung-cell-lbl">${RLBL[p]}</div><button type="button" class="lung-btn ${FSTATE[SS.right[p]]}" data-side="right" data-pos="${p}" onclick="App.togFinding(this)">${FBTN[SS.right[p]]||'未入力'}</button></div>`).join('')}</div>
+      </div>
+      <div class="lung-block">
+        <div class="lung-block-title"><span class="lung-tag left">左肺 Left</span></div>
+        <div class="lung-grid l3">${LPOS.map(p=>`<div class="lung-cell"><div class="lung-cell-lbl">${RLBL[p]}</div><button type="button" class="lung-btn ${FSTATE[SS.left[p]]}" data-side="left" data-pos="${p}" onclick="App.togFinding(this)">${FBTN[SS.left[p]]||'未入力'}</button></div>`).join('')}</div>
+      </div>
+
+<details class="sc-help"><summary>所見の見分け方（タップで切り替わる順・大きさの目安）</summary>
       <div class="callout cl-blue" style="margin-bottom:14px">
         <div class="callout-i">💡</div>
         <div style="width:100%">
@@ -2519,15 +2512,6 @@ const renderNewScan=(editScan=null)=>{
             <div style="background:var(--sb4);border:1.5px solid var(--fa);border-radius:6px;padding:4px 6px;text-align:center;font-size:11px;color:var(--fa)"><strong>膿瘍</strong><br><span style="font-size:10px">被包化膿瘍→≥5</span></div>
           </div>
         </div>
-      </div>
-
-      <div class="lung-block">
-        <div class="lung-block-title"><span class="lung-tag right">右肺 Right</span></div>
-        <div class="lung-grid r4">${RPOS.map(p=>`<div class="lung-cell"><div class="lung-cell-lbl">${RLBL[p]}</div><button type="button" class="lung-btn ${FSTATE[SS.right[p]]}" data-side="right" data-pos="${p}" onclick="App.togFinding(this)">${FBTN[SS.right[p]]||'未入力'}</button></div>`).join('')}</div>
-      </div>
-      <div class="lung-block">
-        <div class="lung-block-title"><span class="lung-tag left">左肺 Left</span></div>
-        <div class="lung-grid l3">${LPOS.map(p=>`<div class="lung-cell"><div class="lung-cell-lbl">${RLBL[p]}</div><button type="button" class="lung-btn ${FSTATE[SS.left[p]]}" data-side="left" data-pos="${p}" onclick="App.togFinding(this)">${FBTN[SS.left[p]]||'未入力'}</button></div>`).join('')}</div>
       </div>
 
       <!-- 小コンソリ vs 局所C 比較ボックス -->
@@ -2552,6 +2536,7 @@ const renderNewScan=(editScan=null)=>{
           </div>
         </div>
       </div>
+</details>
     </div>
   </div>
 
@@ -2564,9 +2549,9 @@ const renderNewScan=(editScan=null)=>{
     <div class="card-body">
       <div class="score-row">
         <input type="range" class="score-slider" id="f-score" min="0" max="5" value="${SS.score}" oninput="App.onScore(this.value)" style="flex:1">
-        <div class="score-pill" id="score-pill" style="background:${SC[SS.score]}">${SS.score}</div>
+        <div class="score-pill" id="score-pill" style="background:${ssBlank()?'#64748b':SC[SS.score]}">${ssBlank()?'－':SS.score}</div>
       </div>
-      <div class="score-desc" id="score-desc">スコア ${SS.score}：${SLBL[SS.score]}　／　対応：${SACT[SS.score]}</div>
+      <div class="score-desc" id="score-desc">${ssScoreText()}</div>
       <div class="score-desc" id="score-auto" style="color:var(--blue);margin-top:3px">所見グリッドからの自動提案：<strong id="auto-sc">－</strong></div>
       <div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap">${[0,1,2,3,4,5].map(n=>`<span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:2px 7px;border-radius:5px;background:${SCB[n]};color:var(--text-2)"><strong style="color:${SC[n]}">${n}</strong>${SLBL[n].slice(0,8)}...</span>`).join('')}</div>
     </div>
@@ -2648,13 +2633,13 @@ const renderNewScan=(editScan=null)=>{
   </div><!-- /scan-findings-area -->
 
   <div id="form-err" style="color:var(--red);font-size:13px;margin-bottom:12px;display:none"></div>
-  <div style="display:flex;gap:10px;justify-content:flex-end">
+  <div class="sc-save" style="display:flex;gap:10px;justify-content:flex-end">
     <button type="button" class="btn-sm btn-ghost" onclick="App.nav('/history')" style="padding:10px 20px">キャンセル</button>
     <button type="submit" class="btn-primary" style="padding:10px 28px;font-size:14px">${isEdit?'✓ 更新する':'✓ 記録を保存する'}</button>
   </div>
   </form>`);
 
-  App.updateAutoSc();
+  App.updateAutoSc(true);
   if(s.tagId) App.onTag(s.tagId,true);
   // 新規スキャン時、SS.exp4 が設定されていれば自動検索
   if(!isEdit&&SS.exp4){const e4=$('f-exp4');if(e4&&!e4.value){e4.value=SS.exp4;App.onExp4(SS.exp4);}}
@@ -2687,7 +2672,7 @@ const renderHistory=()=>{
         case 'tagId':    return dispId(a.tagId).localeCompare(dispId(b.tagId))*d;
         case 'ageAtScan':return ((a.ageAtScan??-1)-(b.ageAtScan??-1))*d;
         case 'hutch':    return hutchLabel(a).localeCompare(hutchLabel(b),undefined,{numeric:true,sensitivity:'base'})*d;
-        case 'obScore':  return (a.obScore-b.obScore)*d;
+        case 'obScore':  return ((a.obScore??-1)-(b.obScore??-1))*d;
         case 'treated':  return ((a.treated?1:0)-(b.treated?1:0))*d;
         case 'drug':     return (a.drug||'').localeCompare(b.drug||'')*d;
         case 'notes':    return (a.notes||'').localeCompare(b.notes||'')*d;
@@ -2729,10 +2714,11 @@ const renderHistory=()=>{
     <span style="color:var(--text-4);font-size:12px">〜</span>
     <input class="form-input" type="date" value="${f.dt||''}" onchange="App.setF('dt',this.value)" style="width:138px" title="終了日">
     <button class="btn-sm btn-ghost" onclick="App.clrF()">リセット</button>
+    <select class="form-select phone-only" aria-label="並べ替え" onchange="App.pickSortH(this.value)"><option value=":0"${`${HS.sort||''}:${HS.sort?HS.sortDir:0}`===':0'?' selected':''}>新しい順</option><option value="scanDate:1"${`${HS.sort||''}:${HS.sort?HS.sortDir:0}`==='scanDate:1'?' selected':''}>古い順</option><option value="tagId:1"${`${HS.sort||''}:${HS.sort?HS.sortDir:0}`==='tagId:1'?' selected':''}>番号順</option><option value="obScore:2"${`${HS.sort||''}:${HS.sort?HS.sortDir:0}`==='obScore:2'?' selected':''}>スコアの高い順</option><option value="ageAtScan:1"${`${HS.sort||''}:${HS.sort?HS.sortDir:0}`==='ageAtScan:1'?' selected':''}>日齢の若い順</option><option value="hutch:1"${`${HS.sort||''}:${HS.sort?HS.sortDir:0}`==='hutch:1'?' selected':''}>場所順</option></select>
     <span style="margin-left:auto;font-size:12px;color:var(--text-3)">${sc.length} 件</span>
   </div>
   ${sc.length===0?`<div class="card"><div class="card-body"><div class="empty"><div class="empty-icon">🔍</div><h3>該当する記録がありません</h3><p>フィルタ条件を変更してください</p></div></div></div>`:
-  `<div class="card" style="overflow:hidden"><div class="tbl-wrap"><table>
+  `<div class="card" style="overflow:hidden"><div class="tbl-wrap"><table class="tbl-cards">
   <thead><tr>${mkTh('scanDate','スキャン日')}${mkTh('tagId','個体識別番号')}${mkTh('ageAtScan','日齢')}${mkTh('hutch','場所')}${mkTh('obScore','スコア')}<th>右肺</th><th>左肺</th>${mkTh('treated','治療')}${mkTh('drug','薬剤')}${mkTh('notes','備考')}<th>操作</th></tr></thead>
   <tbody>${sc.map(s=>s.vacated?`<tr style="background:#fff5f5">
     <td>${fmtDate(s.scanDate)}<br><span class="vacated-badge">退出</span></td>
@@ -2762,8 +2748,8 @@ const renderHistory=()=>{
     <td class="tag-cell"><span class="tbl-link" onclick="App.openAnimalModal('${h(s.animalId)}')">${fmtTagId(s.tagId)}</span>${breedChip(breedOfAnimal(_histAnimals,s),{compact:true})}</td>
     <td>${s.ageAtScan!=null?s.ageAtScan+'日':'－'}</td>
     <td style="font-size:12px;color:var(--text-3)">${h(hutchLabel(s))}</td>
-    <td><span class="score-badge ${scClass(s.obScore)}">${s.obScore}</span></td>
-    <td>${miniLung(s.right)}</td><td>${miniLung(s.left)}</td>
+    <td class="tc-score">${scoreBadge(s.obScore)}</td>
+    <td data-l="右">${miniLung(s.right)}</td><td data-l="左">${miniLung(s.left)}</td>
     <td>${treatBadge(s)}${firstTreatMap[s.animalId]===s.id?`<br><span style="font-size:10px;color:#be2b2b;font-weight:700">🏥初診${s.treatType==='ongoing'&&s.firstDiagDate?'<span style="font-weight:400"> ('+fmtDate(s.firstDiagDate)+')</span>':''}</span>`:''}</td>
     <td style="font-size:12px;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-3)">${h(s.drug||'')}</td>
     <td style="font-size:12px;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-3)">${h(s.notes||'')}</td>
@@ -2786,7 +2772,7 @@ const analysisStartFromPreset=(preset, dt=today())=>{
 const renderAnalysis=()=>{
   const fid=DB.activeId();const farm=DB.getFarm(fid);
   if(!fid||!farm){renderHome();return;}
-  const base=DB.getScans(fid).filter(s=>!s.vacated&&!s.presentOnly&&s.scanDate);
+  const base=DB.getScans(fid).filter(s=>isScored(s)&&s.scanDate);
   const dt=AF.preset==='custom'?(AF.dt||today()):today();
   const df=AF.preset==='custom'?(AF.df||''):analysisStartFromPreset(AF.preset,dt);
   const sc=base.filter(s=>(!df||s.scanDate>=df)&&(!dt||s.scanDate<=dt));
@@ -2817,10 +2803,10 @@ const renderAnalysis=()=>{
     <span style="margin-left:auto;font-size:12px;color:var(--text-3)">集計期間: ${h(periodLabel)}</span>
   </div>
   <div class="kpi-grid">
-    <div class="kpi-card ${bm.status==='ok'?'teal':bm.status==='warn'?'amber':'red'}">
+    <div class="kpi-card ${{ok:'teal',warn:'amber',alert:'red'}[bm.status]||'blue'}">
       <div class="kpi-label">最新有病率</div>
       <div class="kpi-val" style="font-size:34px">${bm.cur!==null?bm.cur+'%':'－'}</div>
-      <div class="kpi-note">目標 ${tgt}%以下</div>
+      <div class="kpi-note">${bm.n?`${bm.pos}/${bm.n}頭　`:''}目標 ${tgt}%以下</div>
     </div>
     <div class="kpi-card blue">
       <div class="kpi-label">スコア≥2（対象期間）</div>
@@ -2897,11 +2883,11 @@ const renderAnalysis=()=>{
   <div class="card" style="margin-bottom:14px">
     <div class="card-hd"><div class="card-hd-icon teal">🎯</div><div class="card-hd-title">ベンチマーク比較</div></div>
     <div class="card-body">
-      ${[{lbl:'有病率目標',cur:bm.cur,tgt},{lbl:'重症割合目標',cur:heavyR,tgt:5},{lbl:'治療率（参考）',cur:tr.r,tgt:30}].map(x=>{
-        const cls=x.cur==null?'':x.cur<=x.tgt?'bm-ok':x.cur<=x.tgt*1.5?'bm-warn':'bm-alert';
+      ${[{lbl:bm.status==='single'?'有病率目標（1頭だけの検診）':'有病率目標',cur:bm.cur,tgt,single:bm.status==='single'},{lbl:'重症割合目標',cur:heavyR,tgt:5},{lbl:'治療率（参考）',cur:tr.r,tgt:30}].map(x=>{
+        const cls=x.cur==null||x.single?'':x.cur<=x.tgt?'bm-ok':x.cur<=x.tgt*1.5?'bm-warn':'bm-alert';
         return`<div class="bm-item">
-          <div class="bm-row"><span>${x.lbl}</span><span style="font-weight:700;color:${cls==='bm-ok'?'var(--teal)':cls==='bm-warn'?'var(--amber)':'var(--red)'}">${x.cur!=null?x.cur+'%':'－'}<span style="font-weight:400;color:var(--text-3);font-size:11px"> / 目標 ${x.tgt}%</span></span></div>
-          <div class="bm-bar-bg"><div class="bm-bar ${cls}" style="width:${Math.min(x.cur||0,100)}%"></div></div>
+          <div class="bm-row"><span>${x.lbl}</span><span style="font-weight:700;color:${cls==='bm-ok'?'var(--teal)':cls==='bm-warn'?'var(--amber)':cls==='bm-alert'?'var(--red)':'var(--text-2)'}">${x.cur!=null?x.cur+'%':'－'}<span style="font-weight:400;color:var(--text-3);font-size:11px"> / 目標 ${x.tgt}%</span></span></div>
+          <div class="bm-bar-bg"><div class="bm-bar ${cls}" style="width:${Math.min(x.cur||0,100)}%${x.single?';background:#94a3b8':''}"></div></div>
         </div>`;}).join('')}
     </div>
   </div>
@@ -3299,276 +3285,127 @@ const vaccineSheetHtml=(fid,farm,date,print)=>{
   </div>`;
 };
 
-// ─── REPORT VIEW ────────────────────────────
+// ─── REPORT VIEW（Cow Composer のレポートと同じ形） ───
+const RP={NAVY:'#01213a',BLUE:'#1d5a96',RED:'#b40d18',YELLOW:'#e3a526',INK:'#14212c',SUB:'#666c74',GRID:'#dfe3e7'};
+const RP_SC=['#9fb6cb',RP.BLUE,RP.YELLOW,'#c98212','#c4283a','#7d0a12'];
+const RP_LBL=['正常','帯状Bライン','局所コンソリデーション','びまん性 1葉','びまん性 2葉','びまん性 3葉以上・肝変化など'];
+const RP_CATS=[['sev','重症（スコア4〜5）',s=>s>=4],['trt','要治療（スコア2〜3）',s=>s>=2&&s<4],['obs','経過観察（スコア1）',s=>s===1],['ok','正常（スコア0）',s=>s===0]];
+const jpDate=d=>{const m=/^(\d+)-(\d+)-(\d+)/.exec(d||'');return m?`${+m[1]}/${+m[2]}/${+m[3]}`:'';};
+const rpPct=(n,t)=>t?Math.round(n/t*100):null;
+const rpNum=v=>v==null?'－':String(v);
+const rpSvg=(w,ht,b,label)=>`<svg viewBox="0 0 ${w} ${ht}" role="img" aria-label="${h(label)}" xmlns="http://www.w3.org/2000/svg">${b}</svg>`;
+const rpTx=(x,y,t,size=10,fill=RP.SUB,anchor='middle',bold=false)=>`<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="${anchor}"${bold?' font-weight="700"':''}>${h(t)}</text>`;
+const rpDistSvg=(cnt,total)=>{
+  const W=430,rowH=27,x0=168,x1=348,max=Math.max(1,...cnt);
+  let b='';
+  cnt.forEach((n,i)=>{const y=8+i*rowH,w=(x1-x0)*n/max;
+    b+=rpTx(0,y+14,`${i}`,12,RP.INK,'start',true)+rpTx(14,y+14,RP_LBL[i],10.5,RP.INK,'start');
+    b+=`<line x1="${x0}" y1="${y}" x2="${x0}" y2="${y+20}" stroke="${RP.GRID}"/>`;
+    if(n)b+=`<rect x="${x0}" y="${y+1}" width="${w.toFixed(1)}" height="17" rx="2" fill="${RP_SC[i]}"/>`;
+    b+=rpTx(x0+w+6,y+14,`${n}頭`,11.5,RP.INK,'start',true)+rpTx(W,y+14,`${rpNum(rpPct(n,total))}%`,10.5,RP.SUB,'end');
+  });
+  return rpSvg(W,8+cnt.length*rowH,b,'スコアの分布');
+};
+const rpDonut=v=>{const r=40,c=2*Math.PI*r;
+  return rpSvg(120,112,`<circle cx="60" cy="56" r="${r}" fill="none" stroke="#e6e2d6" stroke-width="16"/>`+(v==null?'':`<circle cx="60" cy="56" r="${r}" fill="none" stroke="${RP.NAVY}" stroke-width="16" stroke-dasharray="${(c*v/100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 60 56)"/>`)
+   +rpTx(60,43,'正常・',9)+rpTx(60,54,'経過観察',9)+rpTx(60,73,v==null?'－':v+'%',17,RP.INK,'middle',true),'正常・経過観察の割合');};
+const rpTrend=(pts,target,label)=>{
+  const W=330,H=170,l=30,r=14,t=16,bt=24;const top=Math.max(20,Math.ceil(Math.max(target||0,...pts.map(p=>p.v))/10)*10+10);
+  const x=i=>pts.length<2?(l+W-r)/2:l+(W-l-r)*i/(pts.length-1),y=v=>t+(H-t-bt)*(1-v/top);const step=top>40?20:10;let b='';
+  for(let v=0;v<=top;v+=step)b+=`<line x1="${l}" y1="${y(v)}" x2="${W-r}" y2="${y(v)}" stroke="${RP.GRID}"/>`+rpTx(l-5,y(v)+3,v,9,RP.SUB,'end');
+  if(target!=null)b+=`<line x1="${l}" y1="${y(target)}" x2="${W-r}" y2="${y(target)}" stroke="#777" stroke-dasharray="4 3"/>`+rpTx(W-r,y(target)-5,`目標 ${target}`,9,RP.SUB,'end');
+  b+=`<polyline points="${pts.map((p,i)=>x(i).toFixed(1)+','+y(p.v).toFixed(1)).join(' ')}" fill="none" stroke="${RP.NAVY}" stroke-width="2" stroke-linejoin="round"/>`;
+  const every=Math.ceil(pts.length/6);
+  pts.forEach((p,i)=>{const last=i===pts.length-1;b+=`<circle cx="${x(i)}" cy="${y(p.v)}" r="${last?4:2.6}" fill="${RP.NAVY}"/>`;
+    if((pts.length-1-i)%every===0)b+=rpTx(x(i),H-8,`${+p.d.slice(5,7)}/${+p.d.slice(8,10)}`,9);
+    if(last)b+=rpTx(x(i)-2,target!=null&&y(p.v)-y(target)<22&&y(p.v)-y(target)>=0?y(p.v)+17:y(p.v)-9,p.v,12,RP.INK,'middle',true);});
+  return rpSvg(W,H,b,label);
+};
+const RPT_SLOTS={};
 const renderReport=()=>{
   const fid=DB.activeId();const farm=DB.getFarm(fid);
   if(!fid||!farm){renderHome();return;}
-  const _rptAnimals=DB.getAnimals(fid);
-  const dispId=makeDispId(fid,_rptAnimals);
-  const allScans=DB.getScans(fid);
-  const validExamScans=allScans.filter(s=>!s.vacated&&!s.presentOnly&&!!s.scanDate);
-  const examDateCount=validExamScans.reduce((m,s)=>{m[s.scanDate]=(m[s.scanDate]||0)+1;return m;},{});
-  const dates=Object.keys(examDateCount).filter(d=>examDateCount[d]>=2).sort((a,b)=>b.localeCompare(a));
+  const animals=DB.getAnimals(fid);const dispId=makeDispId(fid,animals);
+  const valid=DB.getScans(fid).filter(s=>isScored(s)&&!!s.scanDate);
+  const perDay=valid.reduce((m,s)=>{m[s.scanDate]=(m[s.scanDate]||0)+1;return m;},{});
+  const dates=Object.keys(perDay).filter(d=>perDay[d]>=2).sort((a,b)=>b.localeCompare(a));
   if(!RS.date||!dates.includes(RS.date)) RS.date=dates[0]||'';
-  const scans=RS.date?validExamScans.filter(s=>s.scanDate===RS.date).sort((a,b)=>dispId(a.tagId).localeCompare(dispId(b.tagId))):[];
+  // コメントと次回予定日は、農場・検診日ごとに持つ（別の日のレポートに混ぜない）
+  const slot=RPT_SLOTS[`${fid}|${RS.date}`]||(RPT_SLOTS[`${fid}|${RS.date}`]={comments:{},nextDate:''});
+  reportComments=slot.comments;RS.nextDate=slot.nextDate;
+  const scans=RS.date?valid.filter(s=>s.scanDate===RS.date).sort((a,b)=>dispId(a.tagId).localeCompare(dispId(b.tagId))||String(a.tagId).localeCompare(String(b.tagId))):[];
+  const blank=RS.date?DB.getScans(fid).filter(s=>isRealScan(s)&&s.obScore==null&&s.scanDate===RS.date).sort((a,b)=>dispId(a.tagId).localeCompare(dispId(b.tagId))):[];
   const total=scans.length;
-  const treated=scans.filter(s=>s.treated).length;
-  const score2=scans.filter(s=>s.obScore>=2).length;
-  const prev=total?Math.round(score2/total*100):0;
-  const currentDateIdx=dates.indexOf(RS.date);
-  const prevDate=(currentDateIdx>=0&&currentDateIdx<dates.length-1)?dates[currentDateIdx+1]:'';
-  const prevScans=prevDate?validExamScans.filter(s=>s.scanDate===prevDate):[];
-  const prevTotal=prevScans.length;
-  const prevScore2=prevScans.filter(s=>s.obScore>=2).length;
-  const prevTreated=prevScans.filter(s=>s.treated).length;
-  const severe=scans.filter(s=>s.obScore>=4).length;
-  const prevSevere=prevScans.filter(s=>s.obScore>=4).length;
-  const prevRate=prevTotal?Math.round(prevScore2/prevTotal*100):0;
-  const _matchToPrev=(s)=>prevScans.find(p=>p.animalId&&s.animalId&&p.animalId===s.animalId)||prevScans.find(p=>p.tagId&&s.tagId&&String(p.tagId)===String(s.tagId));
-  const trendScans=prevDate?scans.filter(s=>!!_matchToPrev(s)):[];
-  const trendPrevScans=trendScans.map(s=>_matchToPrev(s));
-  const trendCount=trendScans.length;
-  const trendNowScore2=trendScans.filter(s=>s.obScore>=2).length;
-  const trendNowSevere=trendScans.filter(s=>s.obScore>=4).length;
-  const trendNowRate=trendCount?Math.round(trendNowScore2/trendCount*100):0;
-  const trendPrevScore2=trendPrevScans.filter(s=>s.obScore>=2).length;
-  const trendPrevSevere=trendPrevScans.filter(s=>s.obScore>=4).length;
-  const trendPrevRate=trendCount?Math.round(trendPrevScore2/trendCount*100):0;
-  const rateDiff=trendNowRate-trendPrevRate;
-  const severeDiff=trendNowSevere-trendPrevSevere;
-  const trendStatus=rateDiff<=-3&&severeDiff<=0
-    ?{key:'good',label:'改善'}
-    :rateDiff>=3||severeDiff>0
-      ?{key:'bad',label:'悪化'}
-      :{key:'flat',label:'横ばい'};
-  const diffTxt=(now,before,unit='頭')=>{
-    const d=now-before;
-    if(d===0) return `<span class="rpt-diff-flat">→ 変化なし</span>`;
-    if(d>0) return `<span class="rpt-diff-up">↑ +${d}${unit}</span>`;
-    return `<span class="rpt-diff-down">↓ ${d}${unit}</span>`;
-  };
-  const diffPt=(now,before)=>{
-    const d=now-before;
-    if(d===0) return `<span class="rpt-diff-flat">→ 0pt</span>`;
-    if(d>0) return `<span class="rpt-diff-up">↑ +${d}pt</span>`;
-    return `<span class="rpt-diff-down">↓ ${d}pt</span>`;
-  };
-  const JLBL=['正常','経過観察（帯状B）','要治療（局所C）','要治療（びまんC1葉）','重症（びまんC2葉）','最重症'];
-  const JBG=['#d1fae5','#dbeafe','#fef3c7','#ffedd5','#fee2e2','#fecaca'];
+  const n2=a=>a.filter(s=>s.obScore>=2).length, n4=a=>a.filter(s=>s.obScore>=4).length;
+  const need=n2(scans),severe=n4(scans),treated=scans.filter(s=>s.treated).length;
+  const isOngoing=s=>s.treatType==='ongoing';const ongoing=scans.filter(s=>s.treated&&isOngoing(s)).length;
+  const rate=rpPct(need,total);const target=BM[farm.protocol||'B'];
+  const prevDate=dates[dates.indexOf(RS.date)+1]||'';
+  const prevScans=prevDate?valid.filter(s=>s.scanDate===prevDate):[];
+  const prevOf=s=>prevScans.find(p=>p.animalId&&s.animalId&&p.animalId===s.animalId)||prevScans.find(p=>p.tagId&&s.tagId&&String(p.tagId)===String(s.tagId));
+  const pairs=scans.map(s=>[s,prevOf(s)]).filter(p=>p[1]);
+  const now=pairs.map(p=>p[0]),bef=pairs.map(p=>p[1]);
+  // 判定の基準は今までと同じ（要治療率±3ポイント・重症の増減）
+  const rd=rpPct(n2(now),now.length)-rpPct(n2(bef),bef.length),sd=n4(now)-n4(bef);
+  const judge=rd<=-3&&sd<=0?'改善':rd>=3||sd>0?'悪化':'横ばい';
 
-  const mkBadge=(s)=>`<span class="rpt-score-badge" style="background:${JBG[s.obScore]};color:${SC[s.obScore]}">${JLBL[s.obScore]}</span>`;
-  const treatCell=(s)=>{
-    const t=s.treatType||(s.treated?'new':'');
-    if(t==='ongoing')return`<span style="color:#b45309;font-weight:700">治療中</span>`;
-    if(t==='new')return`<span style="color:#ef4444;font-weight:700">介入</span>`;
-    return`<span style="color:#94a3b8;font-weight:700">－</span>`;
-  };
-  const repScoreTrendInfo=(s)=>{
-    if(!prevDate) return {key:'noprev',prev:null,caution:false};
-    const ps=prevScans.find(p=>p.animalId&&s.animalId&&p.animalId===s.animalId)
-      ||prevScans.find(p=>p.tagId&&s.tagId&&String(p.tagId)===String(s.tagId));
-    if(!ps||ps.obScore==null||ps.obScore==='') return {key:'na',prev:null,caution:false};
-    const p=Number(ps.obScore);
-    const c=s.obScore!=null?Number(s.obScore):NaN;
-    if(!Number.isFinite(p)||!Number.isFinite(c)) return {key:'na',prev:null,caution:false};
-    const d=c-p;
-    if(d>0) return {key:'bad',prev:p,caution:true};
-    if(d<0) return {key:'good',prev:p,caution:false};
-    return {key:'flat',prev:p,caution:false};
-  };
-  const repScorePrevN=(p)=>`<span class="rpt-prev-n" aria-label="前回スコア${p}">${p}</span>`;
-  const repScoreTrendHtml=(t)=>{
-    if(t.key==='noprev') return `<span class="rpt-score-trend rpt-score-trend-na">先回なし</span>`;
-    if(t.key==='na') return `<span class="rpt-score-trend rpt-score-trend-na" title="先回検診に同一個体の記録がありません">―</span>`;
-    if(t.key==='flat') return `<span class="rpt-score-trend rpt-score-trend-flat" title="前回スコアも${t.prev}">→横ばい</span>`;
-    if(t.key==='good') return `<span class="rpt-score-trend rpt-score-trend-good" title="前回スコア${t.prev}">▼改善${repScorePrevN(t.prev)}</span>`;
-    return `<span class="rpt-score-trend rpt-score-trend-bad" title="前回スコア${t.prev}">▲悪化${repScorePrevN(t.prev)}</span>`;
-  };
-  const repScoreCell=(s,t)=>`<div class="rpt-score-cell"><span class="score-badge ${scClass(s.obScore)}" style="width:28px;height:28px;font-size:13px;line-height:1">${s.obScore}</span>${repScoreTrendHtml(t)}</div>`;
+  const kpi=(l,v,u,note,c='')=>`<div class="rp-kpi ${c}"><small>${l}</small><b>${rpNum(v)}<i>${u}</i></b><span>${note}</span></div>`;
+  const st=rate==null?'':rate<=target?'ok':'ng';
+  const kpis=kpi('要治療率（スコア2以上）',rate,'%',`目標 ${target}%以下${st==='ok'?'　✓ 達成':st==='ng'?'　未達成':''}`,st)
+    +kpi('要治療の牛',total?need:null,'頭',total?`診た牛 ${total}頭のうち`:'')
+    +kpi('うち重症（スコア4〜5）',total?severe:null,'頭',total?`診た牛の ${rpPct(severe,total)}%`:'')
+    +kpi('治療した牛',total?treated:null,'頭',total?`新しく ${treated-ongoing}頭・治療中 ${ongoing}頭`:'');
+  const goal=`<div class="rp-goal"><div class="don">${rpDonut(total?100-rate:null)}</div>
+    <div>正常・経過観察 ${total?total-need:'－'}頭・要治療 ${total?need:'－'}頭</div>
+    <div style="margin-top:8px">次回の検診予定日</div><div class="big">${RS.nextDate?jpDate(RS.nextDate):'未定'}</div></div>`;
+  const diff=(a,b,u)=>a===b?'変化なし':a>b?`↑ +${a-b}${u}`:`↓ −${b-a}${u}`;
+  const cr=(l,a,b,u)=>`<tr><td class="l">${l}</td><td>${b}${u}</td><td>${a}${u}</td><td><b>${diff(a,b,u==='%'?'ポイント':u)}</b></td></tr>`;
+  const cmp=!prevDate||!pairs.length?`<p class="rp-empty">比べられる前回の検診がありません</p>`:`
+    <div class="rp-scroll"><table class="rp-grid"><tr><th class="l">項目</th><th>前回 ${jpDate(prevDate)}</th><th>今回 ${jpDate(RS.date)}</th><th>変化</th></tr>
+    ${cr('要治療率',rpPct(n2(now),now.length),rpPct(n2(bef),bef.length),'%')}${cr('要治療の牛',n2(now),n2(bef),'頭')}${cr('重症の牛',n4(now),n4(bef),'頭')}
+    ${[0,1,2,3,4,5].map(n=>cr(`スコア${n}　${RP_LBL[n]}`,now.filter(s=>s.obScore===n).length,bef.filter(s=>s.obScore===n).length,'頭')).join('')}</table></div>
+    <p class="rp-note">前回も診た ${pairs.length}頭だけで比べています。そのため、上の要治療率（診た牛 ${total}頭）とは値が違うことがあります。
+    前回からの動きは「${judge}」です（要治療率の3ポイント以上の変化と、重症の頭数の増減で分けています）。</p>`;
 
+  const trendRows=Calc.trend(fid,valid).filter(x=>x.d<=RS.date&&perDay[x.d]>=2).slice(-26);
+  const trend=trendRows.length<2?'':`<section class="report-section" id="s-trend"><h2 class="section-title">検診ごとの推移</h2>
+    <div class="rp-trend"><div class="rp-card"><h3>要治療率（%）</h3>${rpTrend(trendRows.map(x=>({d:x.d,v:Math.round(x.r)})),target,'要治療率の推移')}</div>
+    <div class="rp-card"><h3>重症の割合（%）</h3>${rpTrend(trendRows.map(x=>({d:x.d,v:Math.round(x.sr)})),null,'重症の割合の推移')}</div></div>
+    <p class="rp-note">その日に診た牛すべての値です（検診 ${trendRows.length}回、1頭だけの日は入れていません）。点線は目標です。</p></section>`;
+
+  const anyNote=[...scans,...blank].some(s=>s.notes||s.mainFindings);
+  const row=s=>{const p=prevOf(s);const ps=p&&p.obScore!=null&&p.obScore!==''?Number(p.obScore):null;const none=s.obScore==null;const up=!none&&ps!=null&&s.obScore>ps,dn=!none&&ps!=null&&s.obScore<ps;
+    const t=s.treatType||(s.treated?'new':'');const tag=String(s.tagId||'');
+    return `<tr><td class="l"><b>${h(dispId(tag))}</b><span class="rp-tag">${h(tag)}</span></td><td class="c">${h((breedMeta(breedOfAnimal(animals,s))||{}).short||'')}</td>
+    <td>${s.ageAtScan!=null?h(s.ageAtScan):''}</td><td class="c"><b>${none?'－':h(s.obScore)}</b></td>
+    <td class="c${up?' rp-up':''}">${none||!prevDate||ps==null?'':up?`▲ ${ps}から`:dn?`▼ ${ps}から`:'同じ'}</td>
+    <td class="l">${none?'未入力':s.obScore>=1?RP_LBL[s.obScore]:''}</td><td class="l">${t==='ongoing'?'治療中':t==='new'?'新しく治療':''}</td><td class="l">${h(s.drug||'')}</td>${anyNote?`<td class="l">${h(s.notes||(s.obScore>=2?s.mainFindings:'')||'')}</td>`:''}</tr>`;};
+  const cols=anyNote?9:8;
+  const list=!total?`<p class="rp-empty">この検診日の記録がありません</p>`:`<p style="margin:0 0 6px">診た牛 <b style="font-size:24px">${total}</b> 頭<span class="rp-note" style="margin-left:14px">▲＝前回よりスコアが上がった牛、▼＝下がった牛。空欄は、前回の記録がない牛です。</span></p>
+    <div class="rp-scroll"><table class="rp-grid rp-list"><thead><tr><th class="l">牛番号</th><th class="c">品種</th><th>日齢</th><th class="c">スコア</th><th class="c">前回から</th><th class="l">所見</th><th class="l">治療</th><th class="l">使用薬</th>${anyNote?'<th class="l">備考</th>':''}</tr></thead><tbody>
+    ${RP_CATS.map(([k,l,f])=>{const a=scans.filter(s=>f(s.obScore)).sort((x,y)=>y.obScore-x.obScore);return a.length?`<tr class="cat c-${k}"><td colspan="${cols}"><i></i>${l}　${a.length}頭</td></tr>${a.map(row).join('')}`:'';}).join('')}${blank.length?`<tr class="cat"><td colspan="${cols}"><i style="background:#a9afb7"></i>所見が未入力　${blank.length}頭（上の頭数に入れていません）</td></tr>${blank.map(row).join('')}`:''}</tbody></table></div>`;
+
+  const foot=[...`${farm.name}　${jpDate(RS.date)} 検診分　`].map(c=>/[\p{L}\p{N}]/u.test(c)?c:'\\'+c.codePointAt(0).toString(16).padStart(6,'0')).join('');
   setView(`
-  <style>@media print{@page{size:A4 portrait;margin:12mm}}</style>
-  <div class="page-hd no-print">
-    <div class="page-title">検診レポート</div>
-    <div class="page-sub">${h(farm.name)}　農場向け検診結果レポート</div>
+  <style>@page{size:A4 portrait;margin:12mm 13mm 14mm;@bottom-right{font-size:9px;color:#666c74;content:"${foot}" counter(page) " / " counter(pages)}}</style>
+  <div class="page-hd no-print"><div class="page-title">検診レポート</div><div class="page-sub">${h(farm.name)}</div></div>
+  <div class="note-opts rp-opts no-print">
+    <label>検診日<select class="form-input" onchange="App.onRepDate(this.value)">${dates.length?dates.map(d=>`<option value="${h(d)}"${d===RS.date?' selected':''}>${jpDate(d)}（${perDay[d]}頭）</option>`).join(''):'<option>検診の記録がありません</option>'}</select></label>
+    <label>担当獣医師<input class="form-input" value="${h(RS.examiner)}" placeholder="氏名" onchange="App.onRepExaminer(this.value);renderReport()"></label>
+    <label>次回の検診予定日<input class="form-input" type="date" value="${h(RS.nextDate)}" onchange="App.onRepNextDate(this.value)"></label>
+    <span class="rp-acts"><button class="btn-outline btn-comment-mode${commentModeActive?' active':''}" onclick="toggleCommentMode()">✏ コメントモード${commentModeActive?' ON':''}</button>
+    <button class="btn btn-primary" onclick="window.print()">印刷・PDF保存</button></span>
   </div>
-  <div class="note-opts no-print">
-    <div style="display:flex;align-items:center;gap:6px">
-      <label style="font-size:13px;font-weight:600">検診日</label>
-      <select style="font-size:13px;padding:5px 10px;border-radius:6px;border:1.5px solid var(--border-2);background:#fff" onchange="App.onRepDate(this.value)">
-        ${dates.length?dates.map(d=>`<option value="${d}"${d===RS.date?' selected':''}>${fmtDate(d)}</option>`).join(''):'<option>検診日データなし</option>'}
-      </select>
-    </div>
-    <div style="display:flex;align-items:center;gap:6px">
-      <label style="font-size:13px;font-weight:600">担当獣医師</label>
-      <input class="form-input" style="width:150px;font-size:13px;padding:5px 10px" value="${h(RS.examiner)}" placeholder="氏名" oninput="App.onRepExaminer(this.value)">
-    </div>
-    <div style="display:flex;align-items:center;gap:6px">
-      <label style="font-size:13px;font-weight:600">次回検診予定日</label>
-      <input class="form-input" type="date" style="font-size:13px;padding:5px 10px" value="${h(RS.nextDate)}" oninput="App.onRepNextDate(this.value)">
-    </div>
-    <button class="btn-outline btn-comment-mode${commentModeActive?' active':''}" onclick="toggleCommentMode()" style="white-space:nowrap">✏ コメントモード${commentModeActive?' ON':''}</button>
-    <button class="btn btn-primary" onclick="window.print()" style="margin-left:auto">🖨 印刷 / PDF保存</button>
-  </div>
-
-  ${!dates.length?`<div class="callout cl-blue"><div class="callout-i">💡</div><div>比較対象となる検診日データ（実スキャン2件以上の日）がありません。検診日の入力後にレポート比較が有効になります。</div></div>`:''}
-  <div class="rpt-wrap">
-
-    <!-- ヘッダー -->
-    <div class="rpt-header">
-      <div class="rpt-title">${h(farm.name)}　肺エコー検診レポート</div>
-      <div class="rpt-subtitle">検診日: ${RS.date?fmtDate(RS.date):'－'}　次回検診予定日: ${RS.nextDate?fmtDate(RS.nextDate):'－'}　頭数: ${total}頭　作成日: ${fmtDate(today())}　担当獣医師: ${h(RS.examiner)||'　　　　　　'}</div>
-      <div class="rpt-next-visit${RS.nextDate?'':' missing'}">
-        <div class="rpt-next-visit-label">次回検診予定日</div>
-        <div class="rpt-next-visit-date">${RS.nextDate?fmtDate(RS.nextDate):'未設定'}</div>
-        <div class="rpt-next-visit-note">${RS.nextDate?'※ 農場内で共有してください':'※ 印刷前に必ず入力してください'}</div>
-      </div>
-    </div>
-
-    <!-- ① 概要 -->
-    <div class="rpt-section" id="rpt-zone-overview">
-      <div class="rpt-section-hd">
-        <div class="rpt-badge">①</div>
-        <div class="rpt-section-title">概要</div>
-      </div>
-      <div class="rpt-trend-box">
-        <div class="rpt-trend-head">
-          <div class="rpt-trend-title">先回結果からの推移</div>
-          <div class="rpt-trend-status">
-            ${prevDate?`<span class="rpt-trend-badge ${trendStatus.key}">${trendStatus.label}</span><span class="rpt-trend-badge-note">判定基準: 要治療率±3pt / 重症増減　※前回スキャン実績あり ${trendCount}頭 対象</span>`:''}
-            <div class="rpt-trend-period">${prevDate?`先回: ${fmtDate(prevDate)} → 今回: ${fmtDate(RS.date)}`:'先回データなし（比較不可）'}</div>
-          </div>
-        </div>
-        ${prevDate?`
-        <div class="rpt-trend-grid">
-          <div class="rpt-trend-item">
-            <div class="rpt-trend-item-lbl">要治療率（スコア2以上）</div>
-            <div class="rpt-trend-item-val">${trendNowRate}%</div>
-            <div class="rpt-trend-item-diff">${diffPt(trendNowRate,trendPrevRate)}</div>
-          </div>
-          <div class="rpt-trend-item">
-            <div class="rpt-trend-item-lbl">要治療頭数</div>
-            <div class="rpt-trend-item-val">${trendNowScore2}頭</div>
-            <div class="rpt-trend-item-diff">${diffTxt(trendNowScore2,trendPrevScore2)}</div>
-          </div>
-          <div class="rpt-trend-item">
-            <div class="rpt-trend-item-lbl">重症頭数（スコア4〜5）</div>
-            <div class="rpt-trend-item-val">${trendNowSevere}頭</div>
-            <div class="rpt-trend-item-diff">${diffTxt(trendNowSevere,trendPrevSevere)}</div>
-          </div>
-        </div>
-        <div class="rpt-trend-dist">
-          ${[0,1,2,3,4,5].map(n=>{
-            const nowCnt=trendScans.filter(s=>s.obScore===n).length;
-            const prevCnt=trendPrevScans.filter(s=>s.obScore===n).length;
-            const d=nowCnt-prevCnt;
-            return `<div class="rpt-trend-dist-item">スコア${n}: ${nowCnt}頭 <span class="${d>0?'rpt-diff-up':d<0?'rpt-diff-down':'rpt-diff-flat'}">(${d>0?'+':''}${d})</span></div>`;
-          }).join('')}
-        </div>`
-        :`<div class="rpt-trend-none">比較対象となる先回検診データがないため、推移表示は次回以降に有効になります。</div>`}
-      </div>
-      <div class="rpt-kpi-grid">
-        <div class="rpt-kpi">
-          <div class="rpt-kpi-lbl">検診頭数</div>
-          <div class="rpt-kpi-val">${total}<span class="rpt-kpi-unit">頭</span></div>
-        </div>
-        <div class="rpt-kpi">
-          <div class="rpt-kpi-lbl">要治療（スコア2以上）</div>
-          <div class="rpt-kpi-val" style="color:${score2>0?'#ef4444':'#1e293b'}">${score2}<span class="rpt-kpi-unit">頭</span></div>
-          <div class="rpt-kpi-sub">${prev}%</div>
-        </div>
-        <div class="rpt-kpi">
-          <div class="rpt-kpi-lbl">治療実施</div>
-          <div class="rpt-kpi-val" style="color:${treated>0?'#ef4444':'#1e293b'}">${treated}<span class="rpt-kpi-unit">頭</span></div>
-        </div>
-        <div class="rpt-kpi">
-          <div class="rpt-kpi-lbl">正常・経過観察（スコア0〜1）</div>
-          <div class="rpt-kpi-val" style="color:#10b981">${total-score2}<span class="rpt-kpi-unit">頭</span></div>
-          <div class="rpt-kpi-sub">${total?100-prev:0}%</div>
-        </div>
-      </div>
-      <div>
-        <div class="rpt-dist-title">スコア分布</div>
-        ${[0,1,2,3,4,5].map(n=>{
-          const cnt=scans.filter(s=>s.obScore===n).length;
-          const pct=total?Math.round(cnt/total*100):0;
-          return`<div class="rpt-bar-row">
-            <div class="rpt-bar-lbl">スコア${n}　${JLBL[n]}</div>
-            <div class="rpt-bar-wrap"><div class="rpt-bar-fill" style="width:${pct}%;background:${SC[n]}">${cnt>0?cnt+'頭':''}</div></div>
-            <div class="rpt-bar-pct">${pct}%</div>
-          </div>`;
-        }).join('')}
-      </div>
-    </div>
-
-    <!-- ② 要治療個体リスト -->
-    <div class="rpt-section" id="rpt-zone-treated">
-      <div class="rpt-section-hd">
-        <div class="rpt-badge" style="background:#ef4444">②</div>
-        <div class="rpt-section-title" style="color:#ef4444">要治療個体（スコア2以上）</div>
-      </div>
-      ${score2===0
-        ?`<div class="rpt-no-data">該当個体はいません</div>`
-        :`${prevDate?`<div class="rpt-table-note"><span class="rpt-caution-icon" title="要注意">⚠</span><span><strong>要注意</strong>＝前回検診（${fmtDate(prevDate)}）よりスコアが悪化した個体です。</span></div>`:''}<table class="rpt-tbl">
-          <thead><tr>
-            <th>#コード</th><th>日齢</th><th>スコア</th><th>判定</th><th>治療</th><th>使用薬・投与量</th><th>備考・次回予定</th>
-          </tr></thead>
-          <tbody>
-            ${scans.filter(s=>s.obScore>=2).sort((a,b)=>b.obScore-a.obScore).map(s=>{
-              const tr=repScoreTrendInfo(s);
-              return`<tr class="${tr.caution?'rpt-row-caution':''}">
-              <td class="rpt-id">${tr.caution?'<span class="rpt-caution-icon" title="前回検診よりスコア悪化（要注意）">⚠</span>':''}#${dispId(s.tagId)}${breedChip(breedOfAnimal(_rptAnimals,s),{compact:true})}</td>
-              <td>${s.ageAtScan!=null?s.ageAtScan+'日':''}</td>
-              <td>${repScoreCell(s,tr)}</td>
-              <td>${mkBadge(s)}</td>
-              <td>${treatCell(s)}</td>
-              <td>${h(s.drug||'')}</td>
-              <td>${h(s.notes||s.mainFindings||'')}</td>
-            </tr>`;}).join('')}
-          </tbody>
-        </table>`}
-    </div>
-
-    <!-- ③ 全個体一覧 -->
-    <div class="rpt-section" id="rpt-zone-all">
-      <div class="rpt-section-hd">
-        <div class="rpt-badge" style="background:#64748b">③</div>
-        <div class="rpt-section-title" style="color:#475569">全個体一覧</div>
-      </div>
-      ${prevDate?`<div class="rpt-table-note" style="margin-bottom:8px"><span class="rpt-caution-icon" title="要注意">⚠</span><span><strong>要注意</strong>＝前回検診（${fmtDate(prevDate)}）よりスコア悪化。行の強調と#コード左のマークをご確認ください。</span></div>`:''}
-      <table class="rpt-tbl">
-        <thead><tr>
-          <th>#コード</th><th>個体識別番号</th><th>日齢</th><th>スコア</th><th>判定</th><th>治療</th><th>使用薬</th><th>備考</th>
-        </tr></thead>
-        <tbody>
-          ${scans.map(s=>{
-            const tr=repScoreTrendInfo(s);
-            return`<tr class="${tr.caution?'rpt-row-caution':''}">
-            <td class="rpt-id">${tr.caution?'<span class="rpt-caution-icon" title="前回検診よりスコア悪化（要注意）">⚠</span>':''}#${dispId(s.tagId)}${breedChip(breedOfAnimal(_rptAnimals,s),{compact:true})}</td>
-            <td style="font-size:11px;color:#64748b;font-family:'Courier New',monospace">${h(s.tagId)}</td>
-            <td>${s.ageAtScan!=null?s.ageAtScan+'日':''}</td>
-            <td>${repScoreCell(s,tr)}</td>
-            <td>${mkBadge(s)}</td>
-            <td>${treatCell(s)}</td>
-            <td style="font-size:11px">${h(s.drug||'')}</td>
-            <td style="font-size:11px">${h(s.notes||'')}</td>
-          </tr>`;}).join('')}
-        </tbody>
-      </table>
-    </div>
-
-    <!-- フッター -->
-    <div class="rpt-footer">
-      <span>牛肺超音波検査（CalfScan / Ollivett-Buczinski スコアリング）　スコア2以上：治療推奨</span>
-      <span>作成: ${fmtDate(today())}</span>
-    </div>
-
-  </div>
-  <div style="margin-top:10px;font-size:10px;color:var(--text-4);text-align:right" class="no-print">
-    印刷設定：A4縦・余白：標準
-  </div>
-  `);
-  // コメントゾーンをDOMに挿入
+  <div class="rpt-wrap rp-doc">
+    <div class="rp-head"><h1>肺エコー検診レポート</h1><div class="who"><b>${h(farm.name)}</b>${RS.date?jpDate(RS.date)+' 検診分':''}${RS.examiner?`　担当 ${h(RS.examiner)}`:''}</div><img src="${document.querySelector('.tb-brand img').src}" alt="DairyNotebook LU"></div>
+    <section class="report-section" id="rpt-zone-overview"><h2 class="section-title">検診の成績</h2>
+      <div class="rp-kpis">${kpis}</div>
+      <div class="rp-two rp-top"><div><div class="rp-sub" style="margin-top:0">スコアの分布</div>${rpDistSvg([0,1,2,3,4,5].map(n=>scans.filter(s=>s.obScore===n).length),total)}</div>${goal}</div>
+      <p class="rp-note">スコアは、7つの肺葉の所見から0〜5でつけています（Ollivett・Buczinski の方法）。2以上を要治療としています。${blank.length?`所見が未入力の ${blank.length}頭は入れていません。`:''}</p></section>
+    <section class="report-section" id="rpt-zone-compare"><h2 class="section-title">前回との比較</h2>${cmp}</section>
+    ${trend}
+    <section class="report-section rp-long" id="rpt-zone-all"><h2 class="section-title">検診結果一覧</h2>${list}</section>
+  </div>`);
   if(dates.length) setTimeout(insertRptCommentZones, 0);
 };
 
@@ -3926,7 +3763,7 @@ const renderHowto=()=>{
         <li><strong>個体を指定する</strong>
           拡大4桁（または管理ID）で検索します。登録済みの牛は候補から選べます。初めての牛は耳標番号（10桁）を入力すると新規登録されます（生年月日・品種・性別は任意）。生年月日があれば日齢は自動計算されます。</li>
         <li><strong>肺エコー所見を入れる</strong>
-          右肺・左肺の各部位のボタンを<strong>タップするたびに所見が切り替わります</strong>（正常 → 線状B → 帯状B → 小コンソリ → 局所C …）。全部位が正常なら <span class="howto-ui">すべて正常に設定</span> が便利です。<strong>スコア（Ollivett-Buczinski）は所見から自動で決まります。</strong></li>
+          右肺・左肺の各部位のボタンを<strong>タップするたびに所見が切り替わります</strong>（正常 → 線状B → 帯状B → 小コンソリ → 局所C …）。全部位が正常なら <span class="howto-ui">すべて正常に設定</span> が便利です。<strong>スコア（Ollivett-Buczinski）は所見から自動で決まります。</strong>所見を1つも入れずに保存した牛は「未入力」として残り、頭数や有病率には入りません。</li>
         <li><strong>必要なら治療・体温・メモを入れる</strong>
           体温（℃）、使用薬剤、主な所見、次回予定などを記録できます。その日スキャンしなかった牛は「この日はスキャンしない（在舎のみ記録）」にチェックします。</li>
         <li><strong><span class="howto-ui">✓ 記録を保存する</span></strong>
@@ -3940,7 +3777,7 @@ const renderHowto=()=>{
       <h3><span class="howto-no">4</span>レポートを作る</h3>
       <ol class="howto-steps">
         <li><strong><span class="howto-ui">📋 レポート</span> メニューを開く</strong>
-          入力済みの記録から、農場向けの検診結果レポートが自動で作られます。スコア2以上の個体の一覧や、前回からの変化も表示されます。</li>
+          入力済みの記録から、農場向けの検診結果レポートが自動で作られます。検診の成績、前回との比較、検診ごとの推移と、診た牛の一覧（重い順）が並びます。次回の検診予定日とコメントは、検診日ごとに別々に入ります。</li>
         <li><strong>印刷・PDF保存</strong>
           <span class="howto-ui">🖨 印刷 / PDF保存</span> を押し、プリンターを選ぶか「PDFに保存」を選びます。</li>
       </ol>
@@ -4033,6 +3870,7 @@ const renderAnimals=()=>{
   <div class="filter-bar fb-sticky">
     <input id="animals-search" class="form-input" placeholder="${isCustomId?'管理ID・個体識別番号で検索':'個体識別番号 または 拡大4桁で検索'}" value="${h(AS.q)}" oninput="App.setAq(this.value,this.selectionStart)" style="width:260px">
     <button class="btn-sm btn-ghost" onclick="App.clrAq()">リセット</button>
+    <select class="form-select phone-only" aria-label="並べ替え" onchange="App.pickSortA(this.value)"><option value="tagId:1"${`${AS.sort||''}:${AS.sort?AS.sortDir:0}`==='tagId:1'?' selected':''}>番号順</option><option value="birthDate:2"${`${AS.sort||''}:${AS.sort?AS.sortDir:0}`==='birthDate:2'?' selected':''}>生年月日の新しい順</option><option value="birthDate:1"${`${AS.sort||''}:${AS.sort?AS.sortDir:0}`==='birthDate:1'?' selected':''}>生年月日の古い順</option><option value="scanCnt:2"${`${AS.sort||''}:${AS.sort?AS.sortDir:0}`==='scanCnt:2'?' selected':''}>スキャンの多い順</option><option value="scanCnt:1"${`${AS.sort||''}:${AS.sort?AS.sortDir:0}`==='scanCnt:1'?' selected':''}>スキャンの少ない順</option></select>
     <span style="margin-left:auto;font-size:12px;color:var(--text-3)">${animals.length} 頭表示</span>
   </div>
   ${animals.length===0?`
@@ -4041,7 +3879,7 @@ const renderAnimals=()=>{
     <h3>個体が登録されていません</h3>
     <p>「個体を登録」から追加するか、スキャン入力で自動登録されます</p>
   </div></div></div>`:`
-  <div class="card" style="overflow:hidden"><div class="tbl-wrap"><table>
+  <div class="card" style="overflow:hidden"><div class="tbl-wrap"><table class="tbl-cards">
   <thead><tr>
     ${mkTh('tagId',isCustomId?'管理ID':'個体識別番号（10桁）')}
     <th>品種</th><th>性別</th>
@@ -4058,24 +3896,24 @@ const renderAnimals=()=>{
       <td class="tag-cell">${isCustomId?`<span style="font-size:15px;font-weight:700;color:var(--primary)">${h(a.localId||'ID未設定')}</span><br><span style="font-size:10px;color:var(--text-4);font-family:'Courier New',monospace">${h(/^\d{10}$/.test(a.tagId||'')?a.tagId:'未登録')}</span>`:fmtTagId(a.tagId)}${a.deathDate?`&nbsp;<span style="font-size:10px;background:#6b7280;color:#fff;border-radius:4px;padding:1px 5px;vertical-align:middle;white-space:nowrap">✕ 死亡</span>`:''}</td>
       <td>${breedChip(a.breed)||'<span style="color:var(--text-4)">－</span>'}</td>
       <td>${a.sex==='F'?'♀':a.sex==='M'?'♂':'－'}</td>
-      <td>${fmtDate(a.birthDate)||'－'}</td>
-      <td style="text-align:center;font-weight:700;color:var(--navy)">${anScans.length}</td>
-      <td>${last?`<span class="score-badge ${scClass(last.obScore)}">${last.obScore}</span>`:'－'}</td>
-      <td style="font-size:12px;color:var(--text-3);text-align:center">${h(hutchLbl)||'－'}</td>
-      <td style="text-align:center;font-size:12px">${(a.otitisHistory?.length>0)?`<span style="color:#dc2626;font-weight:700">⚠️</span>&thinsp;<span style="color:var(--text-3)">${fmtDate(a.otitisHistory[0].date)}</span>`:'－'}</td>
-      <td style="text-align:center;font-size:12px">${(a.swabHistory?.length>0)?`<span style="color:#0369a1;font-weight:700">🧪</span>&thinsp;<span style="color:var(--text-3)">${fmtDate(a.swabHistory[0].date)}</span>`:'－'}</td>
-      <td style="text-align:center">${(ft=>{return ft?`<span style="font-size:11px;color:#be2b2b;font-weight:700">🏥 ${fmtDate(ft.scanDate)}<br><span style="font-size:10px">${ft.ageAtScan!=null?`日齢${ft.ageAtScan}日`:''}</span></span>`:`<span style="color:var(--text-4)">－</span>`;
+      <td data-l="生">${h(fmtDate(a.birthDate))||'－'}</td>
+      <td data-l="スキャン" style="text-align:center;font-weight:700;color:var(--navy)">${anScans.length}</td>
+      <td class="tc-score">${last?scoreBadge(last.obScore):'－'}</td>
+      <td data-l="ハッチ" style="font-size:12px;color:var(--text-3);text-align:center">${h(hutchLbl)||'－'}</td>
+      <td class="tc-hide" style="text-align:center;font-size:12px">${(a.otitisHistory?.length>0)?`<span style="color:#dc2626;font-weight:700">⚠️</span>&thinsp;<span style="color:var(--text-3)">${h(fmtDate(a.otitisHistory[0].date))}</span>`:'－'}</td>
+      <td class="tc-hide" style="text-align:center;font-size:12px">${(a.swabHistory?.length>0)?`<span style="color:#0369a1;font-weight:700">🧪</span>&thinsp;<span style="color:var(--text-3)">${h(fmtDate(a.swabHistory[0].date))}</span>`:'－'}</td>
+      <td class="tc-hide" style="text-align:center">${(ft=>{return ft?`<span style="font-size:11px;color:#be2b2b;font-weight:700">🏥 ${h(fmtDate(ft.scanDate))}<br><span style="font-size:10px">${ft.ageAtScan!=null?`日齢${h(ft.ageAtScan)}日`:''}</span></span>`:`<span style="color:var(--text-4)">－</span>`;
       })(getFirstTreatScan(fid,a.id))}</td>
       <td style="white-space:nowrap">
         <button class="btn-sm btn-ghost" onclick="App.openAnimalModal('${a.id}')" style="margin-right:3px">履歴</button>
         <button class="btn-sm btn-edit" onclick="App.addScanFor('${h(a.tagId)}')" style="margin-right:3px">スキャン</button>
         ${(a.otitisHistory?.length>0)
           ? `<button class="btn-sm" onclick="App.openAnimalModal('${a.id}')" style="margin-right:3px;background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;border-radius:5px;padding:3px 8px;font-size:11px;font-weight:700" title="中耳炎歴あり">⚠️ 中耳炎歴あり</button>`
-          : `<button class="btn-sm" onclick="App.openAnimalModal('${a.id}')" style="margin-right:3px;background:#f9fafb;color:#9ca3af;border:1px solid #e5e7eb;border-radius:5px;padding:3px 8px;font-size:11px;font-weight:500" title="中耳炎を記録する">中耳炎記録する</button>`
+          : `<button class="btn-sm tc-hide" onclick="App.openAnimalModal('${a.id}')" style="margin-right:3px;background:#f9fafb;color:#9ca3af;border:1px solid #e5e7eb;border-radius:5px;padding:3px 8px;font-size:11px;font-weight:500" title="中耳炎を記録する">中耳炎記録する</button>`
         }
         ${(a.swabHistory?.length>0)
           ? `<button class="btn-sm" onclick="App.openAnimalModal('${a.id}')" style="margin-right:3px;background:#e0f2fe;color:#075985;border:1px solid #7dd3fc;border-radius:5px;padding:3px 8px;font-size:11px;font-weight:700" title="スワブ履歴あり">🧪 スワブ履歴あり</button>`
-          : `<button class="btn-sm" onclick="App.openAnimalModal('${a.id}')" style="margin-right:3px;background:#f9fafb;color:#9ca3af;border:1px solid #e5e7eb;border-radius:5px;padding:3px 8px;font-size:11px;font-weight:500" title="スワブ検査を記録する">スワブ記録する</button>`
+          : `<button class="btn-sm tc-hide" onclick="App.openAnimalModal('${a.id}')" style="margin-right:3px;background:#f9fafb;color:#9ca3af;border:1px solid #e5e7eb;border-radius:5px;padding:3px 8px;font-size:11px;font-weight:500" title="スワブ検査を記録する">スワブ記録する</button>`
         }
         <button class="btn-sm btn-edit" onclick="App.openAnimalRegModal('${a.id}')" style="margin-right:3px">編集</button>
         <button class="btn-sm btn-danger" onclick="App.delAnimal('${a.id}','${h(a.tagId)}')">削除</button>
@@ -4161,9 +3999,9 @@ const renderHatchMap=()=>{
         ${swabBadge}
       </div>`;
     }
-    return `<div class="hm-cell hm-s${sc.obScore}${HM.focusHutch===ht.id?' hm-active':''}" onclick="App.focusHutch('${ht.id}',this)" ondblclick="App.openHutchAnimalModal('${ht.id}')" title="ダブルクリックで個体詳細（編集）を開く" data-hid="${ht.id}">
+    return `<div class="hm-cell ${sc.obScore==null?'hm-present':'hm-s'+h(sc.obScore)}${HM.focusHutch===ht.id?' hm-active':''}" onclick="App.focusHutch('${ht.id}',this)" ondblclick="App.openHutchAnimalModal('${ht.id}')" title="ダブルクリックで個体詳細（編集）を開く" data-hid="${ht.id}">
       <div class="hm-cell-no">${h(ht.label)}</div>
-      <div class="hm-cell-score">${sc.obScore}</div>
+      ${sc.obScore==null?'<div class="hm-present-badge">－</div><div class="hm-cell-info" style="font-weight:700">所見 未入力</div>':`<div class="hm-cell-score">${h(sc.obScore)}</div>`}
       <div class="hm-cell-tag">${tag拡4}${breedChip(o.animal?.breed,{compact:true})}</div>
       <div class="hm-cell-info">${infoLine}</div>
       ${otitisBadge}
@@ -4195,14 +4033,14 @@ const renderHatchMap=()=>{
           <div class="hm-tl-tag">${h(name)}${breedChip(a?.breed,{compact:true})}</div>
         </div>
         <div style="text-align:right">
-          ${g.lastScore!=null?`<span class="score-badge ${scClass(g.lastScore)}" style="font-size:13px;width:26px;height:26px">${g.lastScore}</span>`:`<span class="present-badge" style="font-size:11px">在</span>`}
+          ${g.lastScore!=null||g.scans.some(s=>!s.presentOnly)?scoreBadge(g.lastScore,'font-size:13px;width:26px;height:26px'):`<span class="present-badge" style="font-size:11px">在</span>`}
           ${isCurrent?'<div style="font-size:10px;color:var(--teal);margin-top:2px">在舎中</div>':g.exitDate?`<div style="font-size:10px;color:var(--red);margin-top:2px">退出済</div>`:'<div style="font-size:10px;color:var(--text-4);margin-top:2px">退出済</div>'}
         </div>
       </div>`;
     }).join('');
 
     // ハッチのスコア推移（退出記録・在舎記録除く）
-    const allScans=DB.getScans(fid).filter(s=>s.hutchId===HM.focusHutch&&!s.vacated&&!s.presentOnly).sort((a,b)=>a.scanDate.localeCompare(b.scanDate));
+    const allScans=DB.getScans(fid).filter(s=>s.hutchId===HM.focusHutch&&isScored(s)).sort((a,b)=>a.scanDate.localeCompare(b.scanDate));
     const sparkDots=allScans.map(s=>`<div class="hm-tl-dot" style="background:${['#10b981','#3b82f6','#f59e0b','#f97316','#ef4444','#7f1d1d'][s.obScore]}" title="${fmtDate(s.scanDate)} スコア${s.obScore}"></div>`).join('');
 
     return `<div class="hm-detail">
@@ -5263,7 +5101,7 @@ const renderAnimalModal=(fid,animalId)=>{
   const animal=DB.getAnimals(fid).find(a=>a.id===animalId);
   if(!animal){toast('個体情報が見つかりません','err');return;}
   const allRecords=DB.byAnimal(fid,animalId);
-  const scans=allRecords.filter(s=>!s.vacated&&!s.presentOnly);
+  const scans=allRecords.filter(s=>!s.vacated&&!s.presentOnly);const scored=scans.filter(isScored);
   // 胸囲の前回差分（scans は scanDate 昇順）
   const girthDelta={};(()=>{let prev=null;scans.forEach(s=>{if(s.chestGirth!=null){if(prev!=null)girthDelta[s.id]=s.chestGirth-prev;prev=s.chestGirth;}});})();
   const hutches=HutchUtil.get(fid);
@@ -5632,15 +5470,15 @@ const renderAnimalModal=(fid,animalId)=>{
         </div>
       </li>`;}
         return`<li class="tl-item">
-        <div class="tl-dot" style="background:${SC[s.obScore]}">${s.obScore}</div>
+        <div class="tl-dot" style="background:${SC[s.obScore]||'#94a3b8'}">${h(s.obScore??'－')}</div>
         <div class="tl-content">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
             <strong>${fmtDate(s.scanDate)}　日齢${s.ageAtScan!=null?s.ageAtScan+'日':'－'}　R${examRoundForScan(fid,animalId,s)||s.round||1}${s.chestGirth!=null?`　<span style="font-weight:600;color:var(--text-2)">📏胸囲${s.chestGirth}cm${girthDelta[s.id]!=null?`<span style="font-size:11px;color:${girthDelta[s.id]>=0?'#0f766e':'#be2b2b'};margin-left:3px">(前回${girthDelta[s.id]>=0?'+':''}${girthDelta[s.id]})</span>`:''}</span>`:''}${(s.treatType==='new'||s.treatType==='ongoing'||(s.treated&&!s.treatType))&&firstTreat&&firstTreat.id===s.id?`　<span class="badge b-red" style="font-size:10px">🏥 初診${s.treatType==='ongoing'&&s.firstDiagDate?' ('+fmtDate(s.firstDiagDate)+')':''}</span>`:''}</strong>
             <button class="btn-sm btn-danger" onclick="App.delScanFromModal('${s.id}','${animalId}')" style="flex-shrink:0">削除</button>
           </div>
           <div style="margin:5px 0;display:flex;align-items:center;gap:8px">
-            <span class="score-badge ${scClass(s.obScore)}" style="width:28px;height:28px">${s.obScore}</span>
-            <span style="font-size:12px;color:var(--text-2)">${SLBL[s.obScore]}</span>
+            ${scoreBadge(s.obScore,'width:28px;height:28px')}
+            <span style="font-size:12px;color:var(--text-2)">${SLBL[s.obScore]||'所見が未入力（集計に入れない）'}</span>
           </div>
           <div class="lung-det-row">
             <div class="lung-det-side"><div class="lung-det-lbl">右肺</div><div class="lung-det-ics">${Object.entries(s.right||{}).map(([k,v])=>`<span style="display:inline-flex;align-items:center;gap:2px;font-size:11px"><span style="color:var(--text-4)">${RLBL[k]||k}:</span><span class="finding-chip ${FCHIP[v]||'fch-empty'}">${v||'A'}</span></span>`).join('')}</div></div>
@@ -5653,11 +5491,11 @@ const renderAnimalModal=(fid,animalId)=>{
       </li>`;
       }).join('')}
       </ul>
-      ${scans.length>1?`<div style="margin-top:14px"><div style="font-size:12px;font-weight:700;color:var(--text-3);margin-bottom:8px">スコア推移</div><div style="position:relative;height:150px"><canvas id="ch-anim"></canvas></div></div>`:''}
+      ${scored.length>1?`<div style="margin-top:14px"><div style="font-size:12px;font-weight:700;color:var(--text-3);margin-bottom:8px">スコア推移</div><div style="position:relative;height:150px"><canvas id="ch-anim"></canvas></div></div>`:''}
     </div>
   </div>`;
-  if(scans.length>1&&typeof Chart!=='undefined'){
-    mkChart('ch-anim',{type:'line',data:{labels:scans.map(s=>s.scanDate.slice(5)+' 日齢'+s.ageAtScan),datasets:[{label:'OBスコア',data:scans.map(s=>s.obScore),borderColor:'#1a3a5c',pointBackgroundColor:scans.map(s=>SC[s.obScore]),borderWidth:2,pointRadius:7,fill:false,tension:.3}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{min:0,max:5,ticks:{stepSize:1},title:{display:true,text:'スコア'}},x:{grid:{display:false}}},plugins:{legend:{display:false}}}});
+  if(scored.length>1&&typeof Chart!=='undefined'){
+    mkChart('ch-anim',{type:'line',data:{labels:scored.map(s=>s.scanDate.slice(5)+' 日齢'+s.ageAtScan),datasets:[{label:'OBスコア',data:scored.map(s=>s.obScore),borderColor:'#1a3a5c',pointBackgroundColor:scored.map(s=>SC[s.obScore]),borderWidth:2,pointRadius:7,fill:false,tension:.3}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{min:0,max:5,ticks:{stepSize:1},title:{display:true,text:'スコア'}},x:{grid:{display:false}}},plugins:{legend:{display:false}}}});
   }
   if(canHutchExit) wireExitDestRadios('am-exit');
 };
@@ -5718,9 +5556,9 @@ function removeHighlight(){
 }
 
 const RPT_COMMENT_ZONES=[
-  {after:'rpt-zone-overview',   zone:'overview',   label:'概要後'},
-  {after:'rpt-zone-treated',    zone:'treated',    label:'要治療個体後'},
-  {after:'rpt-zone-all',        zone:'all',        label:'全個体一覧後'}
+  {after:'rpt-zone-overview',   zone:'overview',   label:'検診の成績の後'},
+  {after:'rpt-zone-compare',    zone:'compare',    label:'前回との比較の後'},
+  {after:'rpt-zone-all',        zone:'all',        label:'検診結果一覧の後'}
 ];
 
 function insertRptCommentZones(){
@@ -7418,6 +7256,8 @@ const App={
     };
     r.readAsText(file,'utf-8');
   },
+  pickSortA(v){const [c,d]=v.split(':');AS.sort=c||null;AS.sortDir=+d;renderAnimals();},
+  pickSortH(v){const [c,d]=v.split(':');HS.sort=c||null;HS.sortDir=+d;renderHistory();},
   sortA(col){
     if(AS.sort===col){
       AS.sortDir=(AS.sortDir+1)%3;
@@ -7436,7 +7276,7 @@ const App={
   },
   onRepDate(v){RS.date=v;renderReport();},
   onRepExaminer(v){RS.examiner=v;},
-  onRepNextDate(v){RS.nextDate=v;renderReport();},
+  onRepNextDate(v){const k=`${DB.activeId()}|${RS.date}`;if(RPT_SLOTS[k])RPT_SLOTS[k].nextDate=v;renderReport();},
   onRepComment(v){RS.comment=v;},
   onMemoDate(v){MS.date=v;renderExamMemo();},
   onMemoSave(v){
@@ -7632,7 +7472,7 @@ const App={
     const animals=DB.getAnimals(fid);
     const dispId=makeDispId(fid,animals);
     const currentOcc=HutchUtil.occupant(fid,HM.focusHutch,HM.date||today());
-    const allScans=DB.getScans(fid).filter(s=>s.hutchId===HM.focusHutch&&!s.vacated&&!s.presentOnly).sort((a,b)=>a.scanDate.localeCompare(b.scanDate));
+    const allScans=DB.getScans(fid).filter(s=>s.hutchId===HM.focusHutch&&isScored(s)).sort((a,b)=>a.scanDate.localeCompare(b.scanDate));
     const sparkDots=allScans.map(s=>`<div class="hm-tl-dot" style="background:${['#10b981','#3b82f6','#f59e0b','#f97316','#ef4444','#7f1d1d'][s.obScore]}" title="${fmtDate(s.scanDate)} スコア${s.obScore}"></div>`).join('');
     const tlItems=hist.map(g=>{
       const a=animals.find(x=>x.id===g.animalId);
@@ -7651,7 +7491,7 @@ const App={
           <div class="hm-tl-tag">${h(name)}${breedChip(a?.breed,{compact:true})}</div>
         </div>
         <div style="text-align:right">
-          ${g.lastScore!=null?`<span class="score-badge ${scClass(g.lastScore)}" style="font-size:13px;width:26px;height:26px">${g.lastScore}</span>`:`<span class="present-badge" style="font-size:11px">在</span>`}
+          ${g.lastScore!=null||g.scans.some(s=>!s.presentOnly)?scoreBadge(g.lastScore,'font-size:13px;width:26px;height:26px'):`<span class="present-badge" style="font-size:11px">在</span>`}
           ${isCurrent?'<div style="font-size:10px;color:var(--teal);margin-top:2px">在舎中</div>':g.exitDate?`<div style="font-size:10px;color:var(--red);margin-top:2px">退出済</div>`:'<div style="font-size:10px;color:var(--text-4);margin-top:2px">退出済</div>'}
         </div>
       </div>`;
@@ -7924,14 +7764,15 @@ const App={
     SS.score=parseInt(v)||0;
     const sl=$('f-score');if(sl)sl.value=SS.score;
     const pill=$('score-pill');const desc=$('score-desc');const tb=$('treat-badge');
-    if(pill){pill.textContent=SS.score;pill.style.background=SC[SS.score];}
-    if(desc)desc.textContent=`スコア ${SS.score}：${SLBL[SS.score]}　／　対応：${SACT[SS.score]}`;
-    if(tb){tb.textContent=SS.score>=2?'スコア≥2：治療推奨':'スコア<2：観察';tb.className='badge '+(SS.score>=2?'b-amber':'b-teal');}
+    const none=ssBlank();
+    if(pill){pill.textContent=none?'－':SS.score;pill.style.background=none?'#64748b':SC[SS.score];}
+    if(desc)desc.textContent=ssScoreText();
+    if(tb){tb.textContent=none?'所見 未入力':SS.score>=2?'スコア≥2：治療推奨':'スコア<2：観察';tb.className='badge '+(SS.score>=2?'b-amber':'b-teal');}
   },
-  updateAutoSc(){
+  updateAutoSc(init=false){
     const sg=Calc.suggest(SS.right,SS.left);
-    const el=$('auto-sc');if(el)el.textContent=`スコア ${sg}（${SLBL[sg]}）`;
-    SS.score=sg;this.onScore(String(sg));
+    const el=$('auto-sc');SS.score=sg;if(!init)SS.keepZero=false;
+    if(el)el.textContent=ssBlank()?'－（所見が未入力）':`スコア ${sg}（${SLBL[sg]}）`;this.onScore(String(sg));
   },
   togFinding(btn){
     const side=btn.dataset.side,pos=btn.dataset.pos;
@@ -7969,7 +7810,8 @@ const App={
     const tagId=($('f-tag')?.value||'').trim();const scanDate=$('f-date').value;
     const ageRaw=$('f-age').value.trim();const ageAtScan=ageRaw!==''?parseInt(ageRaw):null;
     const presentOnly=!!$('f-present-only')?.checked;
-    const score=presentOnly?null:parseInt($('f-score').value)||0;
+    if(!presentOnly)SS.score=parseInt($('f-score').value)||0;
+    const score=presentOnly||ssBlank()?null:SS.score;
     const girthRaw=($('f-girth')?.value||'').trim();const chestGirth=girthRaw!==''?parseInt(girthRaw):null;
     const _scFarm=DB.getFarm(fid);
     if(!tagId){toast(`個体が選択されていません。${_scFarm?.idMode==='custom'?'管理ID':'拡大4桁'}を入力してください`,'err');$('f-exp4')?.focus();return;}
@@ -7994,7 +7836,7 @@ const App={
       if(prevScan?.karteExportedAt)scan.karteExportedAt=prevScan.karteExportedAt;
       DB.updateScan(fid,scan);toast('記録を更新しました','ok');
     }
-    else{DB.addScan(fid,scan);toast(presentOnly?`${tagId} の在舎記録を保存しました`:`${tagId} のスキャンを保存しました（スコア ${score}）`,'ok');}
+    else{DB.addScan(fid,scan);toast(presentOnly?`${tagId} の在舎記録を保存しました`:`${tagId} のスキャンを保存しました（${score==null?'所見は未入力・集計に入れません':'スコア '+score}）`,'ok');}
     // ハッチが指定されている場合、同個体の同日以降のスキャンに反映
     if(hutchId||hutchFree){
       const updScans=DB.getScans(fid).map(sc=>{
