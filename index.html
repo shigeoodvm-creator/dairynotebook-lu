@@ -1255,6 +1255,8 @@ const $ = id => document.getElementById(id);
 const h = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const today = () => new Date().toLocaleDateString('sv-SE');
 const todayCompact = () => { const d=new Date(); return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`; };
+// onclick="App.xx('…')" の中に入れる文字（引用符で区切りが壊れないようにする）
+const hj = s => h(String(s??'').replace(/[\\'\n\r]/g,c=>'\\x'+c.charCodeAt(0).toString(16).padStart(2,'0')));
 const fmtDate = d => d ? d.replace(/-/g,'/') : '－';
 // ISO日時 → 「M/D HH:MM」（端末のローカル時刻）
 const fmtDateTime = iso => { const d=new Date(iso); if(isNaN(d))return ''; const p=n=>String(n).padStart(2,'0'); return `${d.getMonth()+1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`; };
@@ -1308,7 +1310,7 @@ const getFirstTreatScan = (fid, animalId) => {
 
 /** 肺エコー実スキャン（退出・在舎のみ・群入退は除外） */
 // スコアのある検診記録か（所見が未入力の牛は obScore が null。頭数や有病率の集計に入れない）
-const isScored = (s) => !!s && !s.vacated && !s.presentOnly && s.obScore != null;
+const isScored = (s) => !!s && !s.vacated && !s.presentOnly && !s.penVacated && !s.penEntered && s.obScore != null;
 const scoreBadge = (sc, style='') => sc==null ? '<span class="score-none">未入力</span>' : `<span class="score-badge ${scClass(sc)}"${style?` style="${style}"`:''}>${h(sc)}</span>`;
 const isRealScan = (s) => !!s && !!s.scanDate && !s.vacated && !s.presentOnly && !s.penVacated && !s.penEntered;
 
@@ -1551,11 +1553,12 @@ const FileStore = {
         types:[{description:'DairyNotebookLS データ',accept:{'application/json':['.json']}}],
         multiple: false
       });
-      this._handle = handle;
-      this._needPermission = false;
       const file = await handle.getFile();
       const text = await file.text();
-      const d = JSON.parse(text);
+      const d = checkImport(JSON.parse(text));
+      if(!(d.v === 'fs1' ? Array.isArray(d.farms) : d.farm && Array.isArray(d.scans))) throw new Error('対応していないファイル形式です');
+      this._handle = handle;
+      this._needPermission = false;
       if(d.v === 'fs1'){
         if(Array.isArray(d.farms)){
           DB._bulkLoad(d.farms, d.animals||{}, d.scans||{}, d.vaccinations||{});
@@ -1619,7 +1622,7 @@ const FileStore = {
         }
         const file = await h.getFile();
         const text = await file.text();
-        const d = JSON.parse(text);
+        const d = checkImport(JSON.parse(text));
         if(d.v === 'fs1' && Array.isArray(d.farms)){
           if(this._fileOlderThanLocal(d.date)){
             const ts = new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});
@@ -1647,7 +1650,10 @@ const FileStore = {
         const tmpFile = await h.getFile();
         this._setStatus(tmpFile.name, true);
       }
-    }catch(e){ this._handle = null; }
+    }catch(e){
+      this._handle = null;
+      if(!(e instanceof DOMException)) toast('前回のファイルを読み込めませんでした: '+e.message,'err',8000);
+    }
   },
 
   // アクセス再許可（ユーザー操作）
@@ -1662,7 +1668,7 @@ const FileStore = {
         }
         const file = await this._handle.getFile();
         const text = await file.text();
-        const d = JSON.parse(text);
+        const d = checkImport(JSON.parse(text));
         if(d.v === 'fs1' && Array.isArray(d.farms)){
           if(this._fileOlderThanLocal(d.date)){
             const ts = new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});
@@ -1686,7 +1692,11 @@ const FileStore = {
         if(DB.activeId() && DB.getFarm(DB.activeId())) Router.nav('/dashboard');
         else renderHome();
       }
-    }catch(e){}
+    }catch(e){
+      if(e instanceof DOMException) return;
+      this._handle = null;
+      toast('ファイルを読み込めませんでした: '+e.message,'err',8000);
+    }
   }
 };
 
@@ -1807,6 +1817,32 @@ const DrugFreq={
     return [...unknown,...known];
   },
   datalistHtml(){return this.sorted().map(d=>`<option value="${d}">`).join('');}
+};
+
+// ─── 取り込むファイルの検査 ───────────────────────
+// 内部ID・日付・数値・選択肢の欄に、アプリが書くはずのない文字や値があれば取り込まない（値は書き換えない）。
+// 名前や備考など自由に書く欄は対象外で、表示するときに無害化する。
+const checkImport=(d)=>{
+  const bad=/[<>"'&`\\]/;
+  const strict=/^(id|date|obScore|ageAtScan|chestGirth|bodyTemp|round|col|row|sex|treatType|protocol|hutchMode|idMode|doseNo|withdrawDays)$|(Id|Date|At)$/;
+  const free=/^(tagId|localId)$/;
+  const ng=(path)=>{throw new Error(`このファイルには、アプリで使えない値が入っています（${path.slice(-3).join(' › ').slice(0,60)}）。取り込みを中止しました。今のデータは変わっていません`);};
+  const walk=(v,key,path)=>{
+    if(Array.isArray(v)){v.forEach(x=>walk(x,key,path));return;}
+    if(v&&typeof v==='object'){
+      if(strict.test(key)&&!free.test(key))ng(path);
+      Object.keys(v).forEach(k=>{if(bad.test(k)||k==='__proto__')ng([...path,'項目の名前']);walk(v[k],key==='right'||key==='left'?'id':k,[...path,k]);});
+      return;
+    }
+    if(typeof v==='string'&&strict.test(key)&&!free.test(key)&&bad.test(v))ng(path);
+    if(key==='obScore'&&v!=null&&v!==''&&!(Number(v)>=0&&Number(v)<=5))ng(path);
+  };
+  if(!d||typeof d!=='object')throw new Error('対応していないファイル形式です');
+  walk(d,'',[]);
+  const rows=a=>a==null||(Array.isArray(a)&&a.every(x=>x&&typeof x==='object'&&!Array.isArray(x)));
+  const maps=Array.isArray(d.farms)?[d.farms,...['animals','scans','vaccinations'].flatMap(k=>Object.values(d[k]||{}))]:[d.animals,d.scans,d.vaccinations];
+  if(!maps.every(rows))throw new Error('ファイルの形が正しくないため、取り込みを中止しました。今のデータは変わっていません');
+  return d;
 };
 
 // ─── Analysis ─────────────────────────────────────
@@ -2060,9 +2096,9 @@ const HutchUtil = {
       } else {
         const last=groups[groups.length-1];
         if(last&&last.animalId===s.animalId&&!last.exitDate){
-          last.scans.push(s);last.to=s.scanDate;if(!s.presentOnly)last.lastScore=s.obScore;
+          last.scans.push(s);last.to=s.scanDate;if(isRealScan(s))last.lastScore=s.obScore;
         } else {
-          groups.push({animalId:s.animalId,tagId:s.tagId,scans:[s],from:s.scanDate,to:s.scanDate,lastScore:s.presentOnly?null:s.obScore,exitDate:null});
+          groups.push({animalId:s.animalId,tagId:s.tagId,scans:[s],from:s.scanDate,to:s.scanDate,lastScore:isRealScan(s)?s.obScore:null,exitDate:null});
         }
       }
     }
@@ -2072,7 +2108,7 @@ const HutchUtil = {
   // 個体のハッチ移動履歴 [{hutchLabel, scanDate, obScore}]
   animalMoves(fid, animalId){
     const hutches=this.get(fid);
-    return DB.getScans(fid).filter(s=>s.animalId===animalId && s.hutchId && !s.vacated && !s.presentOnly)
+    return DB.getScans(fid).filter(s=>s.animalId===animalId && s.hutchId && isRealScan(s))
       .sort((a,b)=>a.scanDate.localeCompare(b.scanDate))
       .map(s=>({...s, hutchLabel: hutches.find(h=>h.id===s.hutchId)?.label||s.hutchId}));
   },
@@ -2283,7 +2319,7 @@ const renderHome=()=>{
 const renderDashboard=()=>{
   const fid=DB.activeId();const farm=DB.getFarm(fid);
   if(!fid||!farm){renderHome();return;}
-  const scans=DB.getScans(fid).filter(s=>!s.vacated&&!s.presentOnly);const animals=DB.getAnimals(fid);
+  const scans=DB.getScans(fid).filter(isRealScan);const animals=DB.getAnimals(fid);
   const pv=Calc.prev(scans);const bm=Calc.bm(fid);const tr=Calc.treatRate(fid);
   const recent=scans.slice().sort((a,b)=>(b.createdAt||b.scanDate||'').localeCompare(a.createdAt||a.scanDate||'')).slice(0,12);
 
@@ -3439,7 +3475,7 @@ const renderExamMemo=()=>{
   const farm=fid?DB.getFarm(fid):null;
   if(!farm){renderHome();return;}
   const allScans=DB.getScans(fid);
-  const validExamScans=allScans.filter(s=>!s.vacated&&!s.presentOnly&&!!s.scanDate);
+  const validExamScans=allScans.filter(isRealScan);
   const examDateCount=validExamScans.reduce((m,s)=>{m[s.scanDate]=(m[s.scanDate]||0)+1;return m;},{});
   const dates=Object.keys(examDateCount).filter(d=>examDateCount[d]>=2).sort((a,b)=>b.localeCompare(a));
   if(!MS.date||!dates.includes(MS.date)) MS.date=dates[0]||'';
@@ -3906,7 +3942,7 @@ const renderAnimals=()=>{
       })(getFirstTreatScan(fid,a.id))}</td>
       <td style="white-space:nowrap">
         <button class="btn-sm btn-ghost" onclick="App.openAnimalModal('${a.id}')" style="margin-right:3px">履歴</button>
-        <button class="btn-sm btn-edit" onclick="App.addScanFor('${h(a.tagId)}')" style="margin-right:3px">スキャン</button>
+        <button class="btn-sm btn-edit" onclick="App.addScanFor('${hj(a.tagId)}')" style="margin-right:3px">スキャン</button>
         ${(a.otitisHistory?.length>0)
           ? `<button class="btn-sm" onclick="App.openAnimalModal('${a.id}')" style="margin-right:3px;background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;border-radius:5px;padding:3px 8px;font-size:11px;font-weight:700" title="中耳炎歴あり">⚠️ 中耳炎歴あり</button>`
           : `<button class="btn-sm tc-hide" onclick="App.openAnimalModal('${a.id}')" style="margin-right:3px;background:#f9fafb;color:#9ca3af;border:1px solid #e5e7eb;border-radius:5px;padding:3px 8px;font-size:11px;font-weight:500" title="中耳炎を記録する">中耳炎記録する</button>`
@@ -3916,7 +3952,7 @@ const renderAnimals=()=>{
           : `<button class="btn-sm tc-hide" onclick="App.openAnimalModal('${a.id}')" style="margin-right:3px;background:#f9fafb;color:#9ca3af;border:1px solid #e5e7eb;border-radius:5px;padding:3px 8px;font-size:11px;font-weight:500" title="スワブ検査を記録する">スワブ記録する</button>`
         }
         <button class="btn-sm btn-edit" onclick="App.openAnimalRegModal('${a.id}')" style="margin-right:3px">編集</button>
-        <button class="btn-sm btn-danger" onclick="App.delAnimal('${a.id}','${h(a.tagId)}')">削除</button>
+        <button class="btn-sm btn-danger" onclick="App.delAnimal('${a.id}','${hj(a.tagId)}')">削除</button>
       </td>
     </tr>`;
   }).join('')}</tbody></table></div></div>`}
@@ -4025,7 +4061,7 @@ const renderHatchMap=()=>{
       return `<div class="hm-tl-item">
         <div>
           <div class="hm-tl-date">${fmtDate(g.from)}${g.from!==g.to?` ～ ${fmtDate(g.to)}`:''}</div>
-          <div style="font-size:10px;color:var(--text-4);margin-top:1px">${g.scans.filter(s=>!s.presentOnly).length}回スキャン${g.scans.filter(s=>s.presentOnly).length>0?`・${g.scans.filter(s=>s.presentOnly).length}回在舎記録`:''}</div>
+          <div style="font-size:10px;color:var(--text-4);margin-top:1px">${g.scans.filter(isRealScan).length}回スキャン${g.scans.filter(s=>s.presentOnly).length>0?`・${g.scans.filter(s=>s.presentOnly).length}回在舎記録`:''}</div>
           ${g.exitDate?`<div class="hm-exit-date">🚪 退出：${fmtDate(g.exitDate)}</div>`:''}
           ${moveStr?`<div style="font-size:10px;color:var(--blue);margin-top:2px">移動: ${moveStr}</div>`:''}
         </div>
@@ -4033,7 +4069,7 @@ const renderHatchMap=()=>{
           <div class="hm-tl-tag">${h(name)}${breedChip(a?.breed,{compact:true})}</div>
         </div>
         <div style="text-align:right">
-          ${g.lastScore!=null||g.scans.some(s=>!s.presentOnly)?scoreBadge(g.lastScore,'font-size:13px;width:26px;height:26px'):`<span class="present-badge" style="font-size:11px">在</span>`}
+          ${g.lastScore!=null||g.scans.some(isRealScan)?scoreBadge(g.lastScore,'font-size:13px;width:26px;height:26px'):`<span class="present-badge" style="font-size:11px">在</span>`}
           ${isCurrent?'<div style="font-size:10px;color:var(--teal);margin-top:2px">在舎中</div>':g.exitDate?`<div style="font-size:10px;color:var(--red);margin-top:2px">退出済</div>`:'<div style="font-size:10px;color:var(--text-4);margin-top:2px">退出済</div>'}
         </div>
       </div>`;
@@ -4046,7 +4082,7 @@ const renderHatchMap=()=>{
     return `<div class="hm-detail">
       <div class="hm-detail-hd">
         🏠 ${h(ht.label)} の記録履歴
-        ${currentOcc?`<button class="btn-sm btn-danger" style="margin-left:auto;font-size:11px" onclick="App.openExitModal('${HM.focusHutch}','${currentOcc.scan.animalId}','${currentOcc.scan.tagId}','${h(ht.label)}')">🚪 退出を記録</button>`:`<div style="margin-left:auto"></div>`}
+        ${currentOcc?`<button class="btn-sm btn-danger" style="margin-left:auto;font-size:11px" onclick="App.openExitModal('${HM.focusHutch}','${currentOcc.scan.animalId}','${hj(currentOcc.scan.tagId)}','${hj(ht.label)}')">🚪 退出を記録</button>`:`<div style="margin-left:auto"></div>`}
         ${allScans.length?`<div style="display:flex;align-items:center;gap:3px;font-size:11px;color:var(--text-3)">推移: ${sparkDots}</div>`:''}
         <button class="btn-sm btn-ghost" style="margin-left:8px" onclick="App.focusHutch(null)">×</button>
       </div>
@@ -4173,13 +4209,13 @@ const renderPenMap=()=>{
       return `<span class="pm-badge" style="background:${bg};color:#fff;border-color:${bg}"
         onclick="App.openAnimalModal('${animal.id}')" title="${h(fmtTagId(animal.tagId))}${score!=null?' スコア'+score:''}"
       >${h(dispId(animal.tagId))}<span class="pm-badge-x"
-        onclick="event.stopPropagation();App.openPenExitModal('${pen.id}','${animal.id}','${animal.tagId}','${h(pen.name)}')" title="退群">✕</span></span>`;
+        onclick="event.stopPropagation();App.openPenExitModal('${pen.id}','${animal.id}','${hj(animal.tagId)}','${hj(pen.name)}')" title="退群">✕</span></span>`;
     }).join('');
     return `<div class="pm-card">
       <div class="pm-card-name">${h(pen.name)}</div>
       <div class="pm-card-count">${occs.length}頭</div>
       <div class="pm-badges">${badges||'<span style="font-size:11px;color:var(--text-4)">在籍なし</span>'}</div>
-      <button class="btn-sm btn-ghost" onclick="App.openPenEnterModal('${pen.id}','${h(pen.name)}')" style="font-size:11px">＋ 入群</button>
+      <button class="btn-sm btn-ghost" onclick="App.openPenEnterModal('${pen.id}','${hj(pen.name)}')" style="font-size:11px">＋ 入群</button>
     </div>`;
   }).join('');
 
@@ -4226,7 +4262,7 @@ const renderFarmModal=()=>{
         <button class="btn-sm btn-ghost" onclick="App.editFarmName('${f.id}')">編集</button>
         <span style="font-size:10px;padding:2px 6px;background:${f.idMode==='custom'?'#dbeafe':'#f3f4f6'};color:${f.idMode==='custom'?'#1d4ed8':'var(--text-3)'};border-radius:4px;cursor:pointer" onclick="App.toggleFarmIdMode('${f.id}')" title="クリックで切り替え">${f.idMode==='custom'?'独自ID':'拡大4桁'}</span>
         ${f.id===aid?'<span class="badge b-teal">選択中</span>':`<button class="btn-sm btn-ghost" onclick="App.switchFarm('${f.id}')">切り替え</button>`}
-        <button class="btn-sm btn-danger" onclick="App.confirmDelFarm('${f.id}','${h(f.name)}')">削除</button>
+        <button class="btn-sm btn-danger" onclick="App.confirmDelFarm('${f.id}','${hj(f.name)}')">削除</button>
       </div>`).join('')}
 
       <div style="font-size:12px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.6px;margin:18px 0 10px">新しい農場を追加</div>
@@ -5101,7 +5137,7 @@ const renderAnimalModal=(fid,animalId)=>{
   const animal=DB.getAnimals(fid).find(a=>a.id===animalId);
   if(!animal){toast('個体情報が見つかりません','err');return;}
   const allRecords=DB.byAnimal(fid,animalId);
-  const scans=allRecords.filter(s=>!s.vacated&&!s.presentOnly);const scored=scans.filter(isScored);
+  const scans=allRecords.filter(isRealScan);const scored=scans.filter(isScored);
   // 胸囲の前回差分（scans は scanDate 昇順）
   const girthDelta={};(()=>{let prev=null;scans.forEach(s=>{if(s.chestGirth!=null){if(prev!=null)girthDelta[s.id]=s.chestGirth-prev;prev=s.chestGirth;}});})();
   const hutches=HutchUtil.get(fid);
@@ -7483,7 +7519,7 @@ const App={
       return `<div class="hm-tl-item">
         <div>
           <div class="hm-tl-date">${fmtDate(g.from)}${g.from!==g.to?` ～ ${fmtDate(g.to)}`:''}</div>
-          <div style="font-size:10px;color:var(--text-4);margin-top:1px">${g.scans.filter(s=>!s.presentOnly).length}回スキャン${g.scans.filter(s=>s.presentOnly).length>0?`・${g.scans.filter(s=>s.presentOnly).length}回在舎記録`:''}</div>
+          <div style="font-size:10px;color:var(--text-4);margin-top:1px">${g.scans.filter(isRealScan).length}回スキャン${g.scans.filter(s=>s.presentOnly).length>0?`・${g.scans.filter(s=>s.presentOnly).length}回在舎記録`:''}</div>
           ${g.exitDate?`<div class="hm-exit-date">🚪 退出：${fmtDate(g.exitDate)}</div>`:''}
           ${moveStr?`<div style="font-size:10px;color:var(--blue);margin-top:2px">移動: ${moveStr}</div>`:''}
         </div>
@@ -7491,7 +7527,7 @@ const App={
           <div class="hm-tl-tag">${h(name)}${breedChip(a?.breed,{compact:true})}</div>
         </div>
         <div style="text-align:right">
-          ${g.lastScore!=null||g.scans.some(s=>!s.presentOnly)?scoreBadge(g.lastScore,'font-size:13px;width:26px;height:26px'):`<span class="present-badge" style="font-size:11px">在</span>`}
+          ${g.lastScore!=null||g.scans.some(isRealScan)?scoreBadge(g.lastScore,'font-size:13px;width:26px;height:26px'):`<span class="present-badge" style="font-size:11px">在</span>`}
           ${isCurrent?'<div style="font-size:10px;color:var(--teal);margin-top:2px">在舎中</div>':g.exitDate?`<div style="font-size:10px;color:var(--red);margin-top:2px">退出済</div>`:'<div style="font-size:10px;color:var(--text-4);margin-top:2px">退出済</div>'}
         </div>
       </div>`;
@@ -7499,7 +7535,7 @@ const App={
     wrap.innerHTML=`<div class="hm-detail">
       <div class="hm-detail-hd">
         🏠 ${h(ht.label)} の記録履歴
-        ${currentOcc?`<button class="btn-sm btn-danger" style="margin-left:auto;font-size:11px" onclick="App.openExitModal('${HM.focusHutch}','${currentOcc.scan.animalId}','${currentOcc.scan.tagId}','${h(ht.label)}')">🚪 退出を記録</button>`:`<div style="margin-left:auto"></div>`}
+        ${currentOcc?`<button class="btn-sm btn-danger" style="margin-left:auto;font-size:11px" onclick="App.openExitModal('${HM.focusHutch}','${currentOcc.scan.animalId}','${hj(currentOcc.scan.tagId)}','${hj(ht.label)}')">🚪 退出を記録</button>`:`<div style="margin-left:auto"></div>`}
         ${allScans.length?`<div style="display:flex;align-items:center;gap:3px;font-size:11px;color:var(--text-3)">推移: ${sparkDots}</div>`:''}
         <button class="btn-sm btn-ghost" style="margin-left:8px" onclick="App.focusHutch(null)">×</button>
       </div>
@@ -7771,8 +7807,11 @@ const App={
   },
   updateAutoSc(init=false){
     const sg=Calc.suggest(SS.right,SS.left);
-    const el=$('auto-sc');SS.score=sg;if(!init)SS.keepZero=false;
-    if(el)el.textContent=ssBlank()?'－（所見が未入力）':`スコア ${sg}（${SLBL[sg]}）`;this.onScore(String(sg));
+    const el=$('auto-sc');
+    // 保存済みの記録を開いただけのときは、付けてあるスコアを変えない（所見に触ったら自動のスコアにする）
+    if(!(init&&SS.editId))SS.score=sg;
+    if(!init)SS.keepZero=false;
+    if(el)el.textContent=ssBlank()?'－（所見が未入力）':`スコア ${sg}（${SLBL[sg]}）`;this.onScore(String(SS.score));
   },
   togFinding(btn){
     const side=btn.dataset.side,pos=btn.dataset.pos;
@@ -8399,7 +8438,7 @@ const App={
     r.onload=e=>{
       try{
         const text=e.target.result;
-        const d=JSON.parse(text);
+        const d=checkImport(JSON.parse(text));
         if(!d.farm||!Array.isArray(d.scans)) throw new Error('フォーマットエラー');
         const baseName=d.farm.name||'農場';
         const farms=DB.getFarms();
