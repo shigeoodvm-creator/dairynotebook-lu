@@ -1820,25 +1820,30 @@ const DrugFreq={
 };
 
 // ─── 取り込むファイルの検査 ───────────────────────
-// 内部ID・日付・数値・選択肢の欄に、アプリが書くはずのない文字や値があれば取り込まない（値は書き換えない）。
-// 名前や備考など自由に書く欄は対象外で、表示するときに無害化する。
+// 名前や備考など自由に書く欄（free）のほかは、アプリが書くはずのない文字があれば取り込まない（値は書き換えない）。
+// 自由に書く欄は、表示するときに無害化する。新しく自由記入の欄を作ったら free に足し、表示で h() を通す。
 const checkImport=(d)=>{
   const bad=/[<>"'&`\\]/;
-  const strict=/^(id|date|obScore|ageAtScan|chestGirth|bodyTemp|round|col|row|sex|treatType|protocol|hutchMode|idMode|doseNo|withdrawDays)$|(Id|Date|At)$/;
-  const free=/^(tagId|localId)$/;
+  const free=/(name|label|labels|notes?|memo)$|^(tagId|localId|mainFindings|drug|breed|code|drugCode|qty|doseMl|pathogens|hutchFree)$/i;
+  const one=/^(id|date|obScore|ageAtScan|chestGirth|bodyTemp|round)$|(Id|Date|At)$/;
   const ng=(path)=>{throw new Error(`このファイルには、アプリで使えない値が入っています（${path.slice(-3).join(' › ').slice(0,60)}）。取り込みを中止しました。今のデータは変わっていません`);};
-  const walk=(v,key,path)=>{
-    if(Array.isArray(v)){v.forEach(x=>walk(x,key,path));return;}
+  const walk=(v,key,path,isFree)=>{
+    if(Array.isArray(v)){if(one.test(key))ng(path);v.forEach(x=>walk(x,key,path,isFree));return;}
     if(v&&typeof v==='object'){
-      if(strict.test(key)&&!free.test(key))ng(path);
-      Object.keys(v).forEach(k=>{if(bad.test(k)||k==='__proto__')ng([...path,'項目の名前']);walk(v[k],key==='right'||key==='left'?'id':k,[...path,k]);});
+      if(one.test(key))ng(path);
+      Object.keys(v).forEach(k=>{
+        if(bad.test(k)||k==='__proto__')ng([...path,'項目の名前']);
+        if((k==='right'||k==='left')&&v[k]!=null&&!(typeof v[k]==='object'&&!Array.isArray(v[k])&&Object.values(v[k]).every(x=>x==null||FC.includes(x))))ng([...path,k]);
+        // examNotes・hutchColLabels の中は、日付や番号が項目名の自由記入
+        walk(v[k],k,[...path,k],free.test(k)||(isFree&&/^[\d-]+$/.test(k)));
+      });
       return;
     }
-    if(typeof v==='string'&&strict.test(key)&&!free.test(key)&&bad.test(v))ng(path);
+    if(typeof v==='string'&&!isFree&&bad.test(v))ng(path);
     if(key==='obScore'&&v!=null&&v!==''&&!(Number(v)>=0&&Number(v)<=5))ng(path);
   };
   if(!d||typeof d!=='object')throw new Error('対応していないファイル形式です');
-  walk(d,'',[]);
+  walk(d,'',[],false);
   const rows=a=>a==null||(Array.isArray(a)&&a.every(x=>x&&typeof x==='object'&&!Array.isArray(x)));
   const maps=Array.isArray(d.farms)?[d.farms,...['animals','scans','vaccinations'].flatMap(k=>Object.values(d[k]||{}))]:[d.animals,d.scans,d.vaccinations];
   if(!maps.every(rows))throw new Error('ファイルの形が正しくないため、取り込みを中止しました。今のデータは変わっていません');
@@ -3247,7 +3252,7 @@ const renderNotes=()=>{
         <tbody>
           ${rows.map(r=>`<tr>
             <td class="td-no">${r.no}</td>
-            <td class="td-pre">${r.tag?dispId(r.tag):''}</td>
+            <td class="td-pre">${r.tag?h(dispId(r.tag)):''}</td>
             <td class="td-tag">${r.tag?h(r.tag):''}</td>
             <td style="font-size:10px;text-align:center;color:var(--text-2)">${r.age!=null?r.age:''}</td>
             <td style="font-size:10px;text-align:center;color:var(--text-3)">${h(r.lastHutch||'')}</td>
@@ -4019,7 +4024,7 @@ const renderHatchMap=()=>{
       <div class="hm-cell-no">${h(ht.label)}</div>
       <div class="hm-cell-tag" style="font-size:11px;font-family:inherit;color:var(--text-4)">空ハッチ</div>
     </div>`;
-    const sc=o.scan;const tag拡4=dispId(sc.tagId);
+    const sc=o.scan;const tag拡4=h(dispId(sc.tagId));
     const bd=o.animal?.birthDate;
     const infoLine=bd?`${fmtDate(bd)}・${calcAge(bd,viewDate)}日齢`:'生年月日 未登録';
     const otitisBadge=(o.animal?.otitisHistory?.length>0)?`<div><span class="hm-otitis-badge">⚠️中耳炎歴</span></div>`:'';
@@ -4998,9 +5003,9 @@ const renderAnimalRegModal=(animalId=null)=>{
         <div style="background:#dcfce7;border:1px solid #86efac;border-radius:8px;padding:8px 12px;margin-bottom:10px;display:flex;flex-wrap:wrap;align-items:center;gap:10px">
           <span style="font-size:12px;font-weight:700">現在の記録</span>
           <span><strong>${fmtDate(animal.saleDate)}</strong></span>
-          ${animal.saleWeightKg!=null?`<span style="font-size:12px">${animal.saleWeightKg} kg</span>`:''}
+          ${animal.saleWeightKg!=null?`<span style="font-size:12px">${h(animal.saleWeightKg)} kg</span>`:''}
           ${animal.salePriceYen!=null?`<span style="font-size:12px;color:#15803d;font-weight:700">${Number(animal.salePriceYen).toLocaleString()} 円</span>`:''}
-          ${animal.saleType?`<span style="font-size:11px;color:#6b7280">${{market:'市場出荷',direct:'直接販売',other:'その他'}[animal.saleType]||animal.saleType}</span>`:''}
+          ${animal.saleType?`<span style="font-size:11px;color:#6b7280">${{market:'市場出荷',direct:'直接販売',other:'その他'}[animal.saleType]||h(animal.saleType)}</span>`:''}
           ${animal.saleNotes?`<span style="font-size:12px;color:#6b7280">${h(animal.saleNotes)}</span>`:''}
           <button type="button" class="btn-sm btn-danger" onclick="App.clearSale('${animalId}')" style="margin-left:auto">記録を削除</button>
         </div>`:''}
@@ -5322,9 +5327,9 @@ const renderAnimalModal=(fid,animalId)=>{
         <div style="background:#dcfce7;border:1px solid #86efac;border-radius:8px;padding:8px 12px;margin-bottom:10px;display:flex;flex-wrap:wrap;align-items:center;gap:10px">
           <span style="font-size:12px;font-weight:700">現在の記録</span>
           <span><strong>${fmtDate(animal.saleDate)}</strong></span>
-          ${animal.saleWeightKg!=null?`<span style="font-size:12px">${animal.saleWeightKg} kg</span>`:''}
+          ${animal.saleWeightKg!=null?`<span style="font-size:12px">${h(animal.saleWeightKg)} kg</span>`:''}
           ${animal.salePriceYen!=null?`<span style="font-size:12px;color:#15803d;font-weight:700">${Number(animal.salePriceYen).toLocaleString()} 円</span>`:''}
-          ${animal.saleType?`<span style="font-size:11px;color:#6b7280">${{market:'市場出荷',direct:'直接販売',other:'その他'}[animal.saleType]||animal.saleType}</span>`:''}
+          ${animal.saleType?`<span style="font-size:11px;color:#6b7280">${{market:'市場出荷',direct:'直接販売',other:'その他'}[animal.saleType]||h(animal.saleType)}</span>`:''}
           ${animal.saleNotes?`<span style="font-size:12px;color:#6b7280">${h(animal.saleNotes)}</span>`:''}
           <button type="button" class="btn-sm btn-danger" onclick="App.clearSale('${animalId}')" style="margin-left:auto">記録を削除</button>
         </div>`:''}
@@ -5517,8 +5522,8 @@ const renderAnimalModal=(fid,animalId)=>{
             <span style="font-size:12px;color:var(--text-2)">${SLBL[s.obScore]||'所見が未入力（集計に入れない）'}</span>
           </div>
           <div class="lung-det-row">
-            <div class="lung-det-side"><div class="lung-det-lbl">右肺</div><div class="lung-det-ics">${Object.entries(s.right||{}).map(([k,v])=>`<span style="display:inline-flex;align-items:center;gap:2px;font-size:11px"><span style="color:var(--text-4)">${RLBL[k]||k}:</span><span class="finding-chip ${FCHIP[v]||'fch-empty'}">${v||'A'}</span></span>`).join('')}</div></div>
-            <div class="lung-det-side"><div class="lung-det-lbl">左肺</div><div class="lung-det-ics">${Object.entries(s.left||{}).map(([k,v])=>`<span style="display:inline-flex;align-items:center;gap:2px;font-size:11px"><span style="color:var(--text-4)">${RLBL[k]||k}:</span><span class="finding-chip ${FCHIP[v]||'fch-empty'}">${v||'A'}</span></span>`).join('')}</div></div>
+            <div class="lung-det-side"><div class="lung-det-lbl">右肺</div><div class="lung-det-ics">${Object.entries(s.right||{}).map(([k,v])=>`<span style="display:inline-flex;align-items:center;gap:2px;font-size:11px"><span style="color:var(--text-4)">${RLBL[k]||h(k)}:</span><span class="finding-chip ${FCHIP[v]||'fch-empty'}">${h(v||'A')}</span></span>`).join('')}</div></div>
+            <div class="lung-det-side"><div class="lung-det-lbl">左肺</div><div class="lung-det-ics">${Object.entries(s.left||{}).map(([k,v])=>`<span style="display:inline-flex;align-items:center;gap:2px;font-size:11px"><span style="color:var(--text-4)">${RLBL[k]||h(k)}:</span><span class="finding-chip ${FCHIP[v]||'fch-empty'}">${h(v||'A')}</span></span>`).join('')}</div></div>
           </div>
           ${s.mainFindings?`<div style="font-size:12px;color:var(--text-3);margin-top:4px">所見：${h(s.mainFindings)}</div>`:''}
           ${s.treated?`<div style="margin-top:5px">${treatBadge(s)}${s.drug?` <span style="font-size:12px;color:var(--text-3)">${h(s.drug)}</span>`:''}` :''}
@@ -5871,7 +5876,7 @@ const _noticeTag=(tag,disp)=>`${h(tag)}${disp&&disp!==tag?`<span>（${h(disp)}�
 /** ワクチン接種通知書。rows=[{a,disp}] */
 const vaccineNoticeHtml=(farm,vaccine,date,vet,rows,note='')=>{
   const ml=vaccine.doseMl;
-  const doseTxt=(ml===0||ml)?`${ml} mL／頭`:'－';
+  const doseTxt=(ml===0||ml)?`${h(ml)} mL／頭`:'－';
   const totalTxt=(ml===0||ml)?`${Math.round(ml*rows.length*10)/10} mL`:'－';
   const list=rows.map((r,i)=>({no:i+1,tag:r.a.tagId||'',disp:r.disp}));
   // 1枚に収めるため、32頭を超えたら2列組みにする
